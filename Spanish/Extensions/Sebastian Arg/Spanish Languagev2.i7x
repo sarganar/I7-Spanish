@@ -1977,12 +1977,6 @@ Include (-
 
 
 Include (-
-[ Banner;
-    SpanishBanner();
-];
--) replacing "Banner".
-
-Include (-
 [ PrintTimeOfDayEnglish t;
     PrintTimeOfDaySpanish(t);
 ];
