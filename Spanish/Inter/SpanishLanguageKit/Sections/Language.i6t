@@ -408,6 +408,9 @@ Property irrelevante alias name;
 =
 Constant LanguageAnimateGender   = male;
 Constant LanguageInanimateGender = male;
+Constant CDEFART_INDEX = 0;
+Constant DEFART_INDEX = 1;
+Constant CINDEFART_INDEX = 2;
 
 
 Constant LanguageContractionForms = 1;     ! Para el español
