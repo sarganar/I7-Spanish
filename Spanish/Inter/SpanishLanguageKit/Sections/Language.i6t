@@ -9,6 +9,11 @@ used for communications between the story file and the player.
 =
 Constant SPANISHLANGUAGEKIT = 1;
 
+@h Initialisation.
+
+=
+[ LanguageInitialise; ];
+
 @h Vocabulary.
 
 =
