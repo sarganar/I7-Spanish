@@ -1,4 +1,4 @@
-Version 2.1.0 of Spanish Language by Sebastian Arg begins here.
+Version 3.0.0 of Spanish Language by Sebastian Arg begins here.
 
 "To make Spanish the language of play. Release 230724"
 
@@ -84,7 +84,7 @@ Carry out looking (this is the spanish room description heading rule):
 	say line break;
 	say run paragraph on with special look spacing.
 
-The spanish room description heading rule is listed instead of the room description heading rule in the carry out looking rules. 
+The spanish room description heading rule is listed instead of the room description heading rule in the carry out looking rules.
 
 To johan mode (T - text):
 	let X be the number of words in T;
@@ -144,7 +144,7 @@ To say Un (O - object):
 
 Part 2.2 - Nouns
 
-Chapter 2.2.2 - Pronouns and possessives for the player 
+Chapter 2.2.2 - Pronouns and possessives for the player
 
 [The adaptive text viewpoint is the viewpoint of the player when we are
 writing response texts which need to work in any tense, person or number.
@@ -205,7 +205,7 @@ To say tu:
 			say " ellos";
 		otherwise:
 			say " ellas".
-			
+
 
 To say Tu:
 	now the prior named object is the player;[ object's identity is a value stored in "prior named object"]
@@ -221,7 +221,7 @@ To say Tu:
 	if the story viewpoint is first person plural:
 		start capturing text;
 	if the story viewpoint is second person plural:
-		start capturing text;	
+		start capturing text;
 	if the story viewpoint is third person plural:
 		if the player is male:
 			say "Ellos";
@@ -242,7 +242,7 @@ To say él:
 			say " ellos";
 		otherwise:
 			say " ellas".
-			
+
 
 To say Él:
 	now the prior named object is the player;[ object's identity is a value stored in "prior named object"]
@@ -258,7 +258,7 @@ To say Él:
 	if the story viewpoint is first person plural:
 		start capturing text;
 	if the story viewpoint is second person plural:
-		start capturing text;	
+		start capturing text;
 	if the story viewpoint is third person plural:
 		if the player is male:
 			say "Ellos";
@@ -400,11 +400,11 @@ To say ourselves:
 			say "ellas mismas".
 
 
-Section TC - Special functions extracted from Text Capture by Eric Eve (for use without Text Capture by Eric Eve) 
+Section TC - Special functions extracted from Text Capture by Eric Eve (for use without Text Capture by Eric Eve)
 
 [according CC BY license]
 
-Use maximum capture buffer length of at least 256 translates as (- Constant CAPTURE_BUFFER_LEN = {N}; -). 
+Use maximum capture buffer length of at least 256 translates as (- Constant CAPTURE_BUFFER_LEN = {N}; -).
 
 To start capturing text:
 	(- ESP_StartCapture(); -).
@@ -452,7 +452,7 @@ Understand "no" , "noroeste" as northwest.
 Understand "so" , "suroeste" as southwest.
 Understand "sureste" as southeast.
 Understand  "noreste" as northeast.
-	
+
 Understand "sube/techo/lado/cielo/asciende" as up.
 Understand "b/baja/suelo/desciende" as down.
 Understand "adentro" as inside. ['entra' no funciona aqui pues se superpone con verbo 'entra..']
@@ -746,7 +746,7 @@ Section 3.1.1.2 - Standard actions which move the actor
     standard report entering rule response (B) is "Entras en [the noun].".
     standard report entering rule response (C) is "[if the actor is the player]Entras[otherwise][The actor] entra[end if] en [the noun].".
     standard report entering rule response (D) is "[if the actor is the player]Subes[otherwise][The actor] sube[end if] [al noun].".
-    
+
 
 [ Exiting ]
 
@@ -1118,7 +1118,7 @@ Section 3.1.1.8 - Standard actions which happen out of world
 
 [Quitting the game ]
 	quit the game rule response (A) is "¿Seguro que quieres abandonar el juego? ".
-	
+
 
 [ Saving the game ]
 	save the game rule response (A) is "Error. No se pudo guardar.".
@@ -1255,7 +1255,7 @@ describe what's on mentioned supporters in room descriptions rule response (A) i
 [ reaching inside]
 can't reach inside rooms rule response (A) is "No llegas a [the noun].".
 can't reach inside closed containers rule response (A) is "[The noun] no está abierto.".
-can't reach outside closed containers rule response (A) is "[The noun] no está abierto.". 
+can't reach outside closed containers rule response (A) is "[The noun] no está abierto.".
 
 
 
@@ -1326,12 +1326,12 @@ To say es-ves:
 		say "[regarding list writer internals][estás]";
 	otherwise:
 		say "ves".
-    
+
 [[regarding list writer internals]: (usado en list writer internal rule response (V) )
 	*llama internamente a RegardingLWI() (ListWriter.i6t), que actualiza prior_named_list / prior_named_list_gender / prior_named_noun, utilizados luego por la sustitución [verbo] .
 ]
 
-    
+
 
 [Chapter 7 - Action processing internal rule]
     action processing internal rule response (A) is "[bracket]Esa orden se aplica fuera del juego, por lo que solo tiene sentido para el parser, no para [the noun].[close bracket]".
@@ -1345,16 +1345,16 @@ To say es-ves:
     action processing internal rule response (I) is "Puedes no mencionar el segundo objeto.".
     action processing internal rule response (J) is "(Ya que ha ocurrido algo dramático, se ha recortado la lista de objetos sobre los que actuabas)".
     action processing internal rule response (K) is "Instrucción no comprendida.".
-    
-    
+
+
 [Chapter 8 - Parser error internal rule]
     parser error internal rule response (A) is "No entendí esa frase.".
     parser error internal rule response (B) is "Intenta de nuevo, porque sólo te pude entender: ".
-    parser error internal rule response (C) is "Intenta de nuevo, porque sólo te pude entender: (IR) ".    
+    parser error internal rule response (C) is "Intenta de nuevo, porque sólo te pude entender: (IR) ".
     parser error internal rule response (D) is "No comprendí ese número.".
     parser error internal rule response (E) is "No veo eso que dices.".
     parser error internal rule response (F) is "¡Pareces haber dicho muy poca cosa!".
-    parser error internal rule response (G) is "¡No tienes eso!".    
+    parser error internal rule response (G) is "¡No tienes eso!".
     parser error internal rule response (H) is "No puedes especificar objetos múltiples con ese verbo.".
     parser error internal rule response (I) is "Sólo puedes especificar objetos múltiples una vez en cada línea.".
     parser error internal rule response (J) is "No estoy seguro de a qué se refiere ['][pronoun i6 dictionary word]['].".
@@ -1381,7 +1381,7 @@ To say es-ves:
     parser nothing error internal rule response (E) is "[The noun] está cerrado.".
     parser nothing error internal rule response (F) is "[The noun] está vacío.".
 
- 
+
 [Section  13 - Darkness name internal rule]
     darkness name internal rule response (A) is "Oscuridad".
 
@@ -1391,7 +1391,7 @@ To say es-ves:
     parser command internal rule response (B) is "No te preocupes.".
     parser command internal rule response (C) is "'eepa' sólo puede corregir una palabra.".
     parser command internal rule response (D) is "No hay comando que repetir.".
-    
+
 
 [Section  15 - Parser clarification internal rule]
     parser clarification internal rule response (A) is "¿Quién concretamente [set pregunta exacta]".
@@ -1530,9 +1530,9 @@ Understand "quita [things inside] a [something]" as removing it from.
 Understand the command "quitale" as "quita".
 
 
-[Understand "quita cerrojo/pestillo/cierre a [something]" as unlocking it with.] [TODO Unlock no soporta call sin segundo argumento 'second noun' y dice: 'You must supply a second noun.'] 
+[Understand "quita cerrojo/pestillo/cierre a [something]" as unlocking it with.] [TODO Unlock no soporta call sin segundo argumento 'second noun' y dice: 'You must supply a second noun.']
 [Understand "quita el cerrojo/pestillo/cierre a [something]" as unlocking it with.]
-Understand "quita cerrojo/pestillo/cierre a [something] con [something preferably held]" as unlocking it with. 
+Understand "quita cerrojo/pestillo/cierre a [something] con [something preferably held]" as unlocking it with.
 Understand "quita el cerrojo/pestillo/cierre a [something] con [something preferably held]" as unlocking it with.
 
 Understand "sacate [something preferably held]" as taking off. Understand the commands "quitate","sacarse","quitarse","quitarte","sacarte","sacarme","quitarme","quitame" and "sacame" as "sacate".
@@ -1542,7 +1542,7 @@ Understand "ponte con [something preferably held]" as wearing.
 Understand the commands  "viste","vistete","ponerse","vestirse","ponerte","vestirte","ponerme","vestirme","ponme" and "visteme" as "ponte".
 
 [inserting it into]
-Understand "pon [other things] en [container]" as inserting it into. 
+Understand "pon [other things] en [container]" as inserting it into.
 
 Understand the commands  "echa","inserta" and "coloca"  as "pon".
 
@@ -1555,7 +1555,7 @@ Understand "deja [other things] dentro de [something]" as inserting it into.
 
 Understand "tira [other things] en [container]" as inserting it into.
 Understand "tira [other things] dentro de [something]" as inserting it into.
-Understand "tira [things preferably held] por [something]" as inserting it into. 
+Understand "tira [things preferably held] por [something]" as inserting it into.
 
 [....con verbo 'meter']
 Understand "mete [other things] dentro de [something]" as inserting it into.
@@ -1567,12 +1567,12 @@ Understand "mete a [someone] en [something]" as inserting it into.
 [Understand "mete [other things] en [container]" as inserting it into.
 Understand "mete a [someone] en [container]" as inserting it into.]
 
-Understand "mete [things preferably held] por [something]" as inserting it into. 
+Understand "mete [things preferably held] por [something]" as inserting it into.
 
 [putting it to]
-Understand "pon [other things] en/sobre [something]" as putting it on. 
+Understand "pon [other things] en/sobre [something]" as putting it on.
 Understand "pon a [someone] en [something]" as putting it on.
-Understand "pon a [someone] sobre [something]" as putting it on. 
+Understand "pon a [someone] sobre [something]" as putting it on.
 Understand "pon [other things] encima de [something]" as putting it on.
 Understand "pon a [someone] encima de [something]" as putting it on.
 
@@ -1595,7 +1595,7 @@ Understand "pon el cerrojo/pestillo/cierre a [something] con [something preferab
 Understand "deja [things preferably held]" as dropping. Understand the command "suelta" as "deja".
 Understand "deja a [someone]" as dropping.
 
-Understand "lanza [something preferably held] a/por/contra [something]" as throwing it at. Understand the command "arroja" as "lanza". 
+Understand "lanza [something preferably held] a/por/contra [something]" as throwing it at. Understand the command "arroja" as "lanza".
 Understand "lanza a [someone] por/contra [something]" as throwing it at.
 
 Understand "tira de [something]" as pulling.
@@ -1623,7 +1623,7 @@ Understand "vete a/hacia/por [something]" as entering.
 
 Understand "pasa por [something]" as entering.
 
-Understand "inventario" as taking inventory. Understand the commands "inv" and "i" as "inventario". [todo: falta el 'breve'/'estrecho'] 
+Understand "inventario" as taking inventory. Understand the commands "inv" and "i" as "inventario". [todo: falta el 'breve'/'estrecho']
 
 Understand "mira" as looking. Understand the commands "m", "l", "look" and "ver" as "mira".
 Understand "look a [someone]" as examining.
@@ -1761,7 +1761,7 @@ Understand "cuenta acerca de [text] con [someone]" as telling it about (with nou
 Understand "cuenta de [text] con/a [someone]" as telling it about (with nouns reversed).
 Understand "cuenta [text] a [someone]" as telling it about (with nouns reversed).
 Understand the commands "narra","explica" and "habla" as "cuenta".
-	
+
 Understand "pregunta [someone] sobre/por [text]" as asking it about. Understand the command "interroga" as "pregunta".
 Understand "pregunta a [someone] sobre/por [text]" as asking it about.
 Understand "pregunta sobre/por [text] a [someone]" as asking it about (with nouns reversed).
@@ -1772,7 +1772,7 @@ Understand "pide a [someone] [something]" as asking it for. Understand the comma
 Understand "pide [something] a [someone]" as asking it for (with nouns reversed).
 
 Understand "come [something preferably held]" as eating.
-Understand the commands  "comete","traga","ingiere","mastica","comerse" and "comerte" as "come".	
+Understand the commands  "comete","traga","ingiere","mastica","comerse" and "comerte" as "come".
 
 Understand "duerme" or "ronca" or "descansa" as sleeping.
 
@@ -1951,7 +1951,7 @@ To say es (something - object): (- print (es) {something}; -).
 To say Es (something - object): (- print (_Es) {something}; -).
 To say n (something - object): (- print (n) {something}; -). [say "Ya no está[n noun] allí.".]
 To say lo (something - object): (- print (lo) {something}; -). [say "Cóge[lo noun]".]
-	
+
 
 [ Verbo COGER/TOMAR segun dialecto ]
 To say coge: (- coge(0); -).
@@ -1975,7 +1975,7 @@ Include (-
 [ LanguageNumber n;
     LanguageNumberSpanish (n);
 ];
--) replacing "LanguageNumber". 
+-) replacing "LanguageNumber".
 
 
 Include (-
@@ -1994,19 +1994,19 @@ Include (-
 [ PrintCommand from;
     PrintCommandSpanish (from);
 ];
--) replacing "PrintCommand". 
+-) replacing "PrintCommand".
 
 Include (-
 [ IndefArt obj;
     SpanishIndefArt (obj);
 ];
--) replacing "IndefArt". 
+-) replacing "IndefArt".
 
 Include (-
 [ PrefaceByArticle obj acode pluralise capitalise;
     SpanishPrefaceByArticle (obj,acode,pluralise,capitalise);
 ];
--) replacing "PrefaceByArticle". 
+-) replacing "PrefaceByArticle".
 
 
 Part SL7 - Spanish Irregular Verbs
@@ -2014,7 +2014,7 @@ Part SL7 - Spanish Irregular Verbs
 [Thanx to otistdog user @ intfiction phorum]
 [https://intfiction.org/t/calling-a-rule-from-i6-code-with-params/61797]
 
-Include (- 
+Include (-
 
 Array tmpbuf buffer INPUT_BUFFER_LEN;
 Array tmpparse --> PARSE_BUFFER_LEN;
@@ -2022,7 +2022,7 @@ Array tmpparse --> PARSE_BUFFER_LEN;
 Array tknbuf buffer INPUT_BUFFER_LEN;
 Array tknparse --> PARSE_BUFFER_LEN;
 
-! DictionaryWordFromText: Convert a text into a dictonary word. 
+! DictionaryWordFromText: Convert a text into a dictonary word.
 [ DictionaryWordFromText txt len i ;
 	if (len < 1) rfalse;
 	i = 0;
@@ -2035,9 +2035,9 @@ Array tknparse --> PARSE_BUFFER_LEN;
 	return tknparse-->1; ! only first word of interest
 ];
 
-[ LanguageIsIrregularVerb buf prs word_in_buf bufsnp rv;	
+[ LanguageIsIrregularVerb buf prs word_in_buf bufsnp rv;
 	if (word_in_buf == 0) return 0;
-	
+
 	! special case if buf is buffer2; we need to backup main buffer and
 	!	and parse vars
 	if (buf == buffer2) {
@@ -2049,10 +2049,10 @@ Array tknparse --> PARSE_BUFFER_LEN;
 		Arrcpy(parse, WORDSIZE, parse2, WORDSIZE, PARSE_BUFFER_LEN);
 	}
 
-	bufsnp = (word_in_buf*100)+1;! set a snnipet, using formula. it is pointing to main 'buffer' var 
-	
+	bufsnp = (word_in_buf*100)+1;! set a snnipet, using formula. it is pointing to main 'buffer' var
+
 	FollowRulebook( (+ SearchingFor rules +), bufsnp, true);
-	
+
 	if (buf == buffer2) {
 		VM_CopyBuffer(buffer2, buffer);
 		VM_CopyBuffer(buffer, tmpbuf);
@@ -2086,7 +2086,7 @@ Array auxparse --> PARSE_BUFFER_LEN;
     ! backup global parse var
 	Arrcpy(tmpparse, WORDSIZE, parse, WORDSIZE, PARSE_BUFFER_LEN);
 	Arrcpy(parse, WORDSIZE, auxparse, WORDSIZE, PARSE_BUFFER_LEN);
-	
+
 	bufsnp = 101; !snippet value for the first token, the only
 
 	FollowRulebook( (+ SearchingForImperative rules +), bufsnp, true);
@@ -2514,7 +2514,7 @@ language Spanish
 [VERBOS "HABER"]
 	haber	<es-haber-conjugation> |
 [VERBOS "CABER"]
-	caber	<es-caber-conjugation> |	
+	caber	<es-caber-conjugation> |
 [VERBOS - "TENER"]
 	tener	<es-tener-conjugation> |
 	-tener	<es-tener-conjugation> |
@@ -2604,40 +2604,40 @@ language Spanish
 [VERBOS - "ASIR"]
 	asir			<es-asir-conjugation> | [excepcion en 1PS "azgo"]
 [VERBOS - "BENDECIR"]
-	bendecir	<es-bendecir-conjugation> | 
-	maldecir	<es-bendecir-conjugation> | 
+	bendecir	<es-bendecir-conjugation> |
+	maldecir	<es-bendecir-conjugation> |
 [VERBOS - "PREDECIR"]
-	predecir		<es-predecir-conjugation> | 
-	contradecir	<es-predecir-conjugation> | 
-	desdecir		<es-predecir-conjugation> | 
+	predecir		<es-predecir-conjugation> |
+	contradecir	<es-predecir-conjugation> |
+	desdecir		<es-predecir-conjugation> |
 [VERBOS - "DECIR"]
-	decir				<es-decir-conjugation> | 
-	-decir			<es-decir-conjugation> | 
+	decir				<es-decir-conjugation> |
+	-decir			<es-decir-conjugation> |
 [VERBOS - "VENIR"]
-	-venir			<es-venir-conjugation> | 
+	-venir			<es-venir-conjugation> |
 [VERBOS - "CEÑIR"]
-	ceñir			<es-ceñir-conjugation> | 
-	-eñir			<es-ceñir-conjugation> | 
+	ceñir			<es-ceñir-conjugation> |
+	-eñir			<es-ceñir-conjugation> |
 [VERBOS - "CONDUCIR"]
-	conducir	<es-conducir-conjugation> | 
-	-ucir			<es-conducir-conjugation> | 
+	conducir	<es-conducir-conjugation> |
+	-ucir			<es-conducir-conjugation> |
 [VERBOS - "ERGUIR"]
 	erguir		<es-erguir-conjugation> |
 [VERBOS - "CONSTRUIR"]
-	construir	<es-construir-conjugation> | 
-	-uir			<es-construir-conjugation> | 
-	argüir		<es-construir-conjugation> | 
+	construir	<es-construir-conjugation> |
+	-uir			<es-construir-conjugation> |
+	argüir		<es-construir-conjugation> |
 [VERBOS - "DISCERNIR"]
-	discernir	<es-discernir-conjugation> | 
-	-ernir		<es-discernir-conjugation> | 
-	hendir		<es-discernir-conjugation> | 
+	discernir	<es-discernir-conjugation> |
+	-ernir		<es-discernir-conjugation> |
+	hendir		<es-discernir-conjugation> |
 [VERBOS - "DORMIR"]
-	dormir		<es-dormir-conjugation> | 
+	dormir		<es-dormir-conjugation> |
 [VERBOS - "MORIR"  - excpecion en participio "muerto"]
-	morir			<es-morir-conjugation> | 
+	morir			<es-morir-conjugation> |
 [VERBOS - "OIR"]
-	-oír		<es-oir-conjugation> | 
-	-oir		<es-oir-conjugation> | 
+	-oír		<es-oir-conjugation> |
+	-oir		<es-oir-conjugation> |
 [VERBOS - "SENTIR"]
 	-entir	<es-sentir-conjugation> |
 	-erir		<es-sentir-conjugation> |
@@ -2700,7 +2700,7 @@ language Spanish
 [VERBO "SER"]
 <es-ser-conjugation> ::=
   2		siendo |
-  3		sido |	
+  3		sido |
   <es-ser-tabulation>
 
 <es-ser-tabulation> ::=
@@ -2715,10 +2715,10 @@ language Spanish
 	a6+	<es-ser-past-imperfect> |
 	a6-	no <es-ser-past-imperfect> |
 	p*	3 por
-  
+
 <es-ser-present> ::=
   soy | eres | es | somos | sois | son
-  
+
 <es-ser-past> ::=
   fui | fuiste | fue | fuimos | fuisteis | fueron
 
@@ -2727,14 +2727,14 @@ language Spanish
 
 <es-ser-past-imperfect> ::=
 	era | eras | era | éramos | erais | eran
-  
- 
+
+
 
 [VERBO "ESTAR"]
 <es-estar-conjugation> ::=
 	5 	<es-trie-regular-stem> |	[slot 5 we use for the stem of the verb]
   2		estando |
-  3		estado |	
+  3		estado |
   <es-estar-tabulation>
 
 <es-estar-tabulation> ::=
@@ -2749,13 +2749,13 @@ language Spanish
 	a6+	<es-regular-ar-past-imperfect> |
 	a6-	no <es-regular-ar-past-imperfect> |
 	p*	3 por
-  
+
 <es-estar-present> ::=
   estoy | estás | está | estamos | estáis | están
-  
+
 <es-estar-past> ::=
   estuve | estuviste | estuvo | estuvimos | estuvisteis | estuvieron
-  
+
 <es-estar-future> ::=
   estará | estarás | estará | estaremos | estaréis	|	estarán
 
@@ -3085,13 +3085,13 @@ language Spanish
 	a6+	<es-regular-er-past-imperfect> |
 	a6-	no <es-regular-er-past-imperfect> |
 	p*	3 por
-  
+
 <es-tener-present> ::=
 	6+engo | 6+ienes | 6+iene | 6+enemos | 6+enéis | 6+ienen
-  
+
 <es-tener-past> ::=
   6+uve | 6+uviste | 6+uvo | 6+uvimos | 6+uvisteis | 6+uvieron
-  
+
 <es-tener-future> ::=
 	6+endré | 6+endrás | 6+endrá | 6+endremos | 6+endréis | 6+endrán
 
@@ -3184,7 +3184,7 @@ language Spanish
 <es-trie-irregular-entender-stem> ::=
 	*ender	5iend |	[encender]
 	*erner	5iern |	[cerner]
-	*eder		4ied 	|	[heder]	
+	*eder		4ied 	|	[heder]
 	*erder	5ierd | [perder]
 	*erter	5iert |	[verter]
 	*over		4uev 	| [mover]
@@ -3400,7 +3400,7 @@ language Spanish
 <es-trie-irregular-caer-stem> ::=
 	*eer 2 | [leer]
 	*er	2ig
-	
+
 
 <es-irregular-caer-tabulation> ::=
 	a1+	<es-irregular-caber-present> |
@@ -3946,10 +3946,10 @@ language Spanish
 	<es-irregular-ceñir-tabulation>
 
 <es-trie-irregular-construir-present-participle> ::=
-	*	2yendo 
+	*	2yendo
 
 <es-trie-irregular-construir-stem> ::=
-	*	2y	
+	*	2y
 
 
 [VERBOS "DISCERNIR"]
@@ -4100,12 +4100,12 @@ language Spanish
 	5	<es-trie-regular-stem> |
 	6	<es-trie-irregular-salir-stem> |
 	7	<es-trie-irregular-salir-stem2> |
-	2	<es-trie-regular-ir-present-participle> | 
+	2	<es-trie-regular-ir-present-participle> |
 	3	<es-trie-regular-ir-past-participle> |
 	<es-irregular-salir-tabulation>
 
 <es-trie-irregular-salir-stem> ::=
-	*	2dr	
+	*	2dr
 
 <es-trie-irregular-salir-stem2> ::=
 	*	2g
@@ -4140,10 +4140,10 @@ language Spanish
 	<es-irregular-erguir-tabulation>
 
 <es-trie-irregular-erguir-stem> ::=
-	*	yerg	
+	*	yerg
 
 <es-trie-irregular-erguir-stem2> ::=
-	*	irgu	
+	*	irgu
 
 <es-irregular-erguir-tabulation> ::=
 	a1+	<es-irregular-erguir-present> |
@@ -4257,7 +4257,7 @@ language Spanish
 	*	3í	 [reir]
 
 <es-trie-irregular-reir-stem2> ::=
-	*	3	
+	*	3
 
 <es-irregular-reir-tabulation> ::=
 	a1+	<es-irregular-reir-present> |
@@ -4309,12 +4309,12 @@ language Spanish
 	a6+	<es-regular-ar-past-imperfect> |
 	a6-	no <es-regular-ar-past-imperfect> |
 	p*	3 por
-	
+
 <es-regular-ar-present> ::=
 	5+o | 5+as | 5+a | 5+amos | 5+áis | 5+an
-	
+
 <es-regular-ar-past> ::=
-	5+é | 5+aste | 5+ó | 5+amos | 5+asteis | 5+aron	
+	5+é | 5+aste | 5+ó | 5+amos | 5+asteis | 5+aron
 
 <es-regular-ar-future> ::=
 	5+aré | 5+arás | 5+ará | 5+aremos | 5+aréis | 5+arán
