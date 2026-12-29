@@ -1353,17 +1353,11 @@ To say es-ves:
     parser error internal rule response (C) is "Intenta de nuevo, porque sólo te pude entender: (IR) ".
     parser error internal rule response (D) is "No comprendí ese número.".
     parser error internal rule response (E) is "No veo eso que dices.".
-    parser error internal rule response (F) is "¡Pareces haber dicho muy poca cosa!".
-    parser error internal rule response (G) is "¡No tienes eso!".
     parser error internal rule response (H) is "No puedes especificar objetos múltiples con ese verbo.".
-    parser error internal rule response (I) is "Sólo puedes especificar objetos múltiples una vez en cada línea.".
     parser error internal rule response (J) is "No estoy seguro de a qué se refiere ['][pronoun i6 dictionary word]['].".
     parser error internal rule response (K) is "Ahora mismo no puedes ver lo que representa el pronombre ['][pronoun i6 dictionary word]['] ([the pronoun reference object]).". [the parser calls this response with an unset noun in 10.1.2 and in 11, so [the noun] printed "nada"; the pronoun reference object is the referent.]
-    parser error internal rule response (L) is "Has exceptuado algo que no estaba incluido.".
     parser error internal rule response (M) is "Sólo puedes hacer eso con seres animados.".
     parser error internal rule response (N) is "No conozco ese verbo.".
-    parser error internal rule response (O) is "Eso no es importante.".
-    parser error internal rule response (P) is "No entendí la última parte de la orden.".
 	parser error internal rule response (Q) is "[if number understood is 0]No hay suficientes [otherwise]Aquí sólo hay [number understood in words] [end if]disponibles.".
     parser error internal rule response (R) is "Ese objeto no tiene sentido en este contexto.".
     parser error internal rule response (S) is "Para repetir un comando como 'rana, salta', escribe 'repetir', en lugar de 'rana, repetir'.".
