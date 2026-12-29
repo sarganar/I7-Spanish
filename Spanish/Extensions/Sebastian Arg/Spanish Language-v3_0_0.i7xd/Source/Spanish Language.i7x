@@ -2008,20 +2008,40 @@ Part SL7 - Spanish Irregular Verbs
 
 Include (-
 
+! Glulx uses word buffers (length word followed by 32-bit characters) for the
+! VM_PrintToBuffer/VM_Tokenise/VM_CopyBuffer routines, so these scratch
+! buffers must match the main parse buffers. Declaring them with "buffer"
+! (byte-sized) made VM_CopyBuffer overwrite the adjacent arrays on Glulx,
+! discarding the dictionary form before the irregular-verb lookup could see it.
+#ifdef TARGET_GLULX;
+Array tmpbuf --> INPUT_BUFFER_LEN;
+#ifnot;
 Array tmpbuf buffer INPUT_BUFFER_LEN;
+#endif;
 Array tmpparse --> PARSE_BUFFER_LEN;
 
+#ifdef TARGET_GLULX;
+Array tknbuf --> INPUT_BUFFER_LEN;
+#ifnot;
 Array tknbuf buffer INPUT_BUFFER_LEN;
+#endif;
 Array tknparse --> PARSE_BUFFER_LEN;
 
 ! DictionaryWordFromText: Convert a text into a dictonary word.
 [ DictionaryWordFromText txt len i ;
 	if (len < 1) rfalse;
 	i = 0;
+#ifdef TARGET_GLULX;
+	while (i < len) {
+		tknbuf-->(i+1) = BlkValueRead(txt, i);
+		i++;
+	}
+#ifnot;
 	while (i < len) {
 		tknbuf->(WORDSIZE+i) = BlkValueRead(txt, i);
 		i++;
 	}
+#endif;
 	tknbuf-->0 = len;
 	VM_Tokenise(tknbuf, tknparse);
 	return tknparse-->1; ! only first word of interest
@@ -2057,7 +2077,11 @@ Array tknparse --> PARSE_BUFFER_LEN;
 	return latest_rule_result-->2;
 ];
 
+#ifdef TARGET_GLULX;
+Array auxbuf --> INPUT_BUFFER_LEN;
+#ifnot;
 Array auxbuf buffer INPUT_BUFFER_LEN;
+#endif;
 Array auxparse --> PARSE_BUFFER_LEN;
 
 ! ImprimirIrregular: si el verbo está en la Table of Irregular Verbs, imprime
