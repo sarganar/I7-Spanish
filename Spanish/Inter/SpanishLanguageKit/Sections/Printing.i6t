@@ -32,7 +32,7 @@ The routines accessible from outside this segment.
 
 =
 
-[ SpanishPrefaceByArticle obj acode pluralise capitalise  i artform findout artval;
+[ SpanishPrefaceByArticle obj acode pluralise capitalise  i artform findout artval length;
     if (obj provides articles) {
         artval=(obj.&articles)-->(acode+short_name_case*LanguageCases);
         if (capitalise)
@@ -69,24 +69,33 @@ The routines accessible from outside this segment.
     #Endif; ! LanguageContractionForms
 
     #Ifdef TARGET_ZCODE;
-    if (standard_interpreter ~= 0 && findout) {
-        StorageForShortName-->0 = 160;
-        @output_stream 3 StorageForShortName;
-        if (pluralise) print (number) pluralise; else print (PSN__) obj;
-        @output_stream -3;
+    if (findout) {
+        if (pluralise)
+            length = VM_PrintToBuffer(StorageForShortName, SHORT_NAME_BUFFER_LEN, LanguageNumber, pluralise);
+        else
+            length = VM_PrintToBuffer(StorageForShortName, SHORT_NAME_BUFFER_LEN, PSN__, obj);
         acode = acode + 3*LanguageContraction(StorageForShortName + 2);
     }
     #Ifnot; ! TARGET_GLULX
     if (findout) {
         if (pluralise)
-            Glulx_PrintAnyToArray(StorageForShortName, 160, EnglishNumber, pluralise);
+            length = Glulx_PrintAnyToArrayUni(StorageForShortName, SHORT_NAME_BUFFER_LEN, LanguageNumber, pluralise);
         else
-            Glulx_PrintAnyToArray(StorageForShortName, 160, PSN__, obj);
+            length = Glulx_PrintAnyToArrayUni(StorageForShortName, SHORT_NAME_BUFFER_LEN, PSN__, obj);
+        if (length > SHORT_NAME_BUFFER_LEN) length = SHORT_NAME_BUFFER_LEN;
         acode = acode + 3*LanguageContraction(StorageForShortName);
     }
     #Endif; ! TARGET_
 
+    ! Spanish has LanguageContractionForms = 1, so findout stays false and the
+    ! article choice goes straight to the direct name print below.
+
     Cap (artform-->acode, ~~capitalise); ! print article
     if (pluralise) return;
+    #ifdef TARGET_GLULX;
+    if (findout) glk_put_buffer_uni(StorageForShortName, length);
+    else print (PSN__) obj;
+    #ifnot; ! TARGET_ZCODE
     print (PSN__) obj;
+    #endif;
 ];
