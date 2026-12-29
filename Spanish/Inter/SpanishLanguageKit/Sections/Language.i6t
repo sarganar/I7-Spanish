@@ -8,6 +8,7 @@ used for communications between the story file and the player.
 
 =
 Constant SPANISHLANGUAGEKIT = 1;
+Constant CAPTURE_BUFFER_LEN = SpanishLanguageKit`CAPTURE_BUFFER_LEN_CFGV;
 
 @h Initialisation.
 

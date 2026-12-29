@@ -407,7 +407,7 @@ Section TC - Special functions extracted from Text Capture by Eric Eve (for use 
 
 [according CC BY license]
 
-Use maximum capture buffer length of at least 256 translates as (- Constant CAPTURE_BUFFER_LEN = {N}; -).
+Use maximum capture buffer length of at least 256 translates as the configuration value CAPTURE_BUFFER_LEN in SpanishLanguageKit.
 
 To start capturing text:
 	(- ESP_StartCapture(); -).

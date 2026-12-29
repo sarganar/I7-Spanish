@@ -10,5 +10,8 @@
             "title": "Spanish Language",
             "author": "Sebastian Arg"
         }
-    } ]
+    } ],
+    "kit-details": {
+        "configuration-values": [ "CAPTURE_BUFFER_LEN" ]
+    }
 }
