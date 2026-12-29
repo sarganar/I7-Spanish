@@ -362,7 +362,7 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
     }
 #endif;
 
-]
+];
 
 
 @h Globales específicas de InformatE.
