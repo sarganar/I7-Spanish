@@ -399,10 +399,13 @@ Property irrelevante alias name;
 Constant LanguageAnimateGender   = male;
 Constant LanguageInanimateGender = male;
 
+
 Constant LanguageContractionForms = 1;     ! Para el español
 ! No se produce contracción del artículo. Sólo de las preposiciones
 ! como en "del" y "al", pero eso no está contemplado por el manual
 ! del traductor, por lo que es necesario otro tipo de truco
+
+Constant LanguageCases = 1;                ! Número de casos para artículo, sólo hay uno en español
 
 [ LanguageContraction ;
     return 0;
