@@ -2054,7 +2054,6 @@ Array tknparse --> PARSE_BUFFER_LEN;
 
 	bufsnp = (word_in_buf*100)+1;! set a snnipet, using formula. it is pointing to main 'buffer' var
 
-	SearchingFor rulebook is accessible to Inter as "SEARCHING_FOR_RULES".
 	FollowRulebook(SEARCHING_FOR_RULES, bufsnp, true);
 
 	if (buf == buffer2) {
@@ -2093,7 +2092,6 @@ Array auxparse --> PARSE_BUFFER_LEN;
 
 	bufsnp = 101; !snippet value for the first token, the only
 
-	SearchingForImperative rulebook is accessible to Inter as "SEARCHING_FOR_IMPERATIVE_RULES".
 	FollowRulebook(SEARCHING_FOR_IMPERATIVE_RULES, bufsnp, true);
 
 	!restore global buf and parse vars
@@ -2151,6 +2149,9 @@ SearchingForImperative a snippet (called W):
 	let rv be wdnum of auxiliary response with length (number of characters in auxiliary response);
 	if rv is 0, rule succeeds with result 1;
 	rule succeeds with result rv.
+
+SearchingFor rulebook is accessible to Inter as "SEARCHING_FOR_RULES".
+SearchingForImperative rulebook is accessible to Inter as "SEARCHING_FOR_IMPERATIVE_RULES".
 
 Table of Irregular Verbs
 command (text)	imperative (text)
