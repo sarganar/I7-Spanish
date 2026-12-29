@@ -1223,7 +1223,11 @@ final question wording	only if victorious	topic		final response rule		final resp
 
 
 Part 3.3 - Activities Rules Spanish Replacement
-[Spanish-output replacement for some Activities from Standar Rules]
+[Spanish-output replacement for some Activities from Standard Rules]
+
+[ printing the banner text ]
+standard printing the banner text rule response (B) is
+	"[story headline][if story author is not empty] por [story author][end if][line break]".
 
 [Chapter 1 How commands are understood]
 
