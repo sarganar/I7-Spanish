@@ -882,7 +882,6 @@ standard report closing rule response (C) is "[El noun] se cierra.".
 [ Wearing ]
 
 can't wear what's not clothing rule response (A) is "¡No puedes ponerte eso!".
-can't wear what's not held rule response (A) is "¡No [regarding the noun]l[o] tienes!".
 can't wear what's already worn rule response (A) is "¡Ya [regarding the noun]l[o] llevas puest[o]!".
 standard report wearing rule response (A) is "Te pones [el noun].".
 standard report wearing rule response (B) is "[El actor] se pone [el noun].".
@@ -904,7 +903,6 @@ Telling it about , Asking it about , Asking it for]
 
 [ Giving it to ]
 
-can't give what you haven't got rule response (A) is "No tienes [el noun].".
 can't give to yourself rule response (A) is "No puedes darte [el noun] a ti mismo.".
 can't give to a non-person rule response (A) is "[El second noun] no puede recibir cosas.".
 can't give clothes being worn rule response (A) is "(primero te quitas [el noun])[command clarification break]".
@@ -917,7 +915,6 @@ standard report giving rule response (C) is "[El actor] da [el noun] [al second 
 
 [ Showing it to ]
 
-can't show what you haven't got rule response (A) is "No tienes [el noun].".
 block showing rule response (A) is "[El second noun] no muestra interés.".
 
 
