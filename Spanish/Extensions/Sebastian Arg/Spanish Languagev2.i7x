@@ -2051,7 +2051,8 @@ Array tknparse --> PARSE_BUFFER_LEN;
 
 	bufsnp = (word_in_buf*100)+1;! set a snnipet, using formula. it is pointing to main 'buffer' var
 
-	FollowRulebook( (+ SearchingFor rules +), bufsnp, true);
+	SearchingFor rulebook is accessible to Inter as "SEARCHING_FOR_RULES".
+	FollowRulebook(SEARCHING_FOR_RULES, bufsnp, true);
 
 	if (buf == buffer2) {
 		VM_CopyBuffer(buffer2, buffer);
@@ -2089,7 +2090,8 @@ Array auxparse --> PARSE_BUFFER_LEN;
 
 	bufsnp = 101; !snippet value for the first token, the only
 
-	FollowRulebook( (+ SearchingForImperative rules +), bufsnp, true);
+	SearchingForImperative rulebook is accessible to Inter as "SEARCHING_FOR_IMPERATIVE_RULES".
+	FollowRulebook(SEARCHING_FOR_IMPERATIVE_RULES, bufsnp, true);
 
 	!restore global buf and parse vars
 	VM_CopyBuffer(buffer, tmpbuf);
