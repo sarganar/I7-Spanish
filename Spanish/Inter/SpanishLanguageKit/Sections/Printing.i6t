@@ -6,15 +6,25 @@ Language specific replacements for some BasicInformKit/Printing functions
 The routines accessible from outside this segment.
 
 =
-[ SpanishIndefArt obj i s;
-	if (obj == 0) { LIST_WRITER_INTERNAL_RM('Y'); rtrue; }
-    i = indef_mode; indef_mode = true; s = self; self = obj;
-    if (obj has proper) { indef_mode = NULL; print "a ", (PSN__) obj; indef_mode = i; self = s; return; } !infsp
-    if ((obj provides article) && (TEXT_TY_Compare(obj.article, EMPTY_TEXT_VALUE) ~= 0)) {
-        PrintOrRun(obj, article, true); print " ", (PSN__) obj; indef_mode = i; self = s;
-        return;
+[ SpanishIndefArt obj;
+	if (~~obj) { LIST_WRITER_INTERNAL_RM('Y'); rtrue; }
+    @push indef_mode;
+    @push self;
+    indef_mode = true;
+    self = obj;
+    if (obj has proper) {
+        indef_mode = NULL;
+        print "a ", (PSN__) obj; !infsp
     }
-    PrefaceByArticle(obj, 2); indef_mode = i; self = s;
+    else if ((obj provides article) && (TEXT_TY_Compare(obj.article, EMPTY_TEXT_VALUE) ~= 0)) {
+        PrintOrRun(obj, article, true);
+        print " ", (PSN__) obj;
+    }
+    else {
+        PrefaceByArticle(obj, 2);
+    }
+    @pull self;
+    @pull indef_mode;
 ];
 
 
