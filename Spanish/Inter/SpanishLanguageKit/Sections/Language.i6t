@@ -420,7 +420,7 @@ Constant LanguageContractionForms = 1;     ! Para el español
 
 Constant LanguageCases = 1;                ! Número de casos para artículo, sólo hay uno en español
 
-[ LanguageContraction ;
+[ LanguageContraction text ch;
     return 0;
 ];
 
@@ -1410,7 +1410,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en Inform
     return NULL;
 ];
 
-[ PrintCommandSpanish from i k prep j sp;
+[ PrintCommandSpanish from i k spacing_flag prep j;
 
   ! Print verb, if apply:
     if (from == 0) {
@@ -1420,7 +1420,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en Inform
                 print (address) i;
                 print "r";
             }
-        from++; sp = 1;
+        from++; spacing_flag = 1;
     }
 
   ! Print 'command so far'. La preposicion NO se imprime como palabra suelta:
@@ -1434,8 +1434,8 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en Inform
   for (k=from : k<pcount : k++) {
     i = pattern-->k;
     if (i == PATTERN_NULL) continue;
-    if (i == 0) { if (sp) print " "; sp = 1; PARSER_CLARIF_INTERNAL_RM('F'); continue; } ! viejo THOSET__TX
-    if (i == 1) { if (sp) print " "; sp = 1; PARSER_CLARIF_INTERNAL_RM('G'); continue; } ! viejo THAT__TX
+    if (i == 0) { if (spacing_flag) print " "; spacing_flag = 1; PARSER_CLARIF_INTERNAL_RM('F'); continue; } ! viejo THOSET__TX
+    if (i == 1) { if (spacing_flag) print " "; spacing_flag = 1; PARSER_CLARIF_INTERNAL_RM('G'); continue; } ! viejo THAT__TX
     if (i >= REPARSE_CODE) {
         ! >= REPARSE_CODE = preposicion O palabra literal de la gramatica.
         ! Se pliega (se salta) si gobierna al objeto siguiente, o si es la
@@ -1445,14 +1445,14 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en Inform
         ! como hace el parser ingles.
         for (j = k+1 : (j < pcount) && (pattern-->j == PATTERN_NULL) : j++) ;
         if ((j < pcount) && (pattern-->j >= REPARSE_CODE)) {
-            if (sp) print " "; sp = 1;
+            if (spacing_flag) print " "; spacing_flag = 1;
             print (address) VM_NumberToDictionaryAddress(i - REPARSE_CODE);
         }
         continue;
     }
 
     if (i ofclass K3_direction && LanguageVerbLikesAdverb(verb_word)) {
-        if (sp) print " "; sp = 1;
+        if (spacing_flag) print " "; spacing_flag = 1;
         print (LanguageDirection) i; ! the direction name as adverb
         continue;
     }
@@ -1460,13 +1460,13 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en Inform
     ! ("acuchillarte", no "acuchillar te"). El jugador solo entra al pattern
     ! por la separacion del sufijo -te/-me, que siempre lo deja como el objeto
     ! inmediatamente posterior al verbo, asi que nunca hace falta el espacio.
-    if (i == player) { print "te"; sp = 1; continue; }
+    if (i == player) { print "te"; spacing_flag = 1; continue; }
 
     prep = PrepAntesDeToken(k);
     ! [INFSP fix] El espacio va ANTES de cada elemento salvo el primero que se imprime:
     ! con from > 0 (eco del comando inferido) no hay verbo, y '(a Marta)' no lleva espacio
     ! tras el parentesis.
-    if (sp) print " "; sp = 1;
+    if (spacing_flag) print " "; spacing_flag = 1;
     if (prep == 'a//')     print (al) i;
     else if (prep == 'de') print (del) i;
     else if (prep ~= NULL) print (address) prep, " ", (the) i;

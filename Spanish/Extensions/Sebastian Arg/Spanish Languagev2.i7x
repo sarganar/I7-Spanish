@@ -1970,21 +1970,21 @@ Part SL6 - Spanish Hackings
 
 
 Include (-
-[ LanguageNumber n;
+[ LanguageNumber n f;
     LanguageNumberSpanish (n);
 ];
 -) replacing "LanguageNumber".
 
 
 Include (-
-[ PrintTimeOfDayEnglish t;
-    PrintTimeOfDaySpanish(t);
+[ PrintTimeOfDayEnglish t h m dir aop;
+    PrintTimeOfDaySpanish(t, h, m, dir, aop);
 ];
 -) replacing "PrintTimeOfDayEnglish".
 
 Include (-
-[ PrintCommand from;
-    PrintCommandSpanish (from);
+[ PrintCommand from i k spacing_flag;
+    PrintCommandSpanish (from, i, k, spacing_flag);
 ];
 -) replacing "PrintCommand".
 
@@ -1995,7 +1995,7 @@ Include (-
 -) replacing "IndefArt".
 
 Include (-
-[ PrefaceByArticle obj acode pluralise capitalise;
+[ PrefaceByArticle obj acode pluralise capitalise i artform findout artval length;
     SpanishPrefaceByArticle (obj,acode,pluralise,capitalise);
 ];
 -) replacing "PrefaceByArticle".
