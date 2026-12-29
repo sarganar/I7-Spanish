@@ -627,17 +627,17 @@ Section 3.1.1.1 - Standard actions concerning the actor's possessions
     can't take other people rule response (A) is "No creo que [al noun] le[s] gustara[n].".
     can't take component parts rule response (A) is "[regarding the noun]Parece que es parte [del whole].".
     can't take people's possessions rule response (A) is "[regarding the noun]Parece que pertenece [al owner].".
-    can't take items out of play rule response (A) is "[regarding the noun]No está[n] disponible[s].".
     access through barriers rule response (A) is "[regarding the noun]No está[n] disponible[s].".
     can't take what you're inside rule response (A) is "[Tu][tienes] que [if noun is a supporter]bajarte[otherwise]salirte[end if] primero.[plm]".
     can't take what's already taken rule response (A) is "Ya [tu][tienes] [the noun].".
     can't take scenery rule response (A) is "Difícilmente [tu][puedes] llevarte eso.".
-    can only take things rule response (A) is "No puedes llevarte eso.".
     can't take what's fixed in place rule response (A) is "[The noun] está fij[o] en el sitio.".
     use player's holdall to avoid exceeding carrying capacity rule response (A) is "(colocas [the transferred item] en [the current working sack] para hacer sitio)[command clarification break]".
     can't exceed carrying capacity rule response (A) is "Ya llevas demasiadas cosas.".
     standard report taking rule response (A) is "[regarding the noun][if dialecto sudamericano]Tomad[o].[otherwise]Cogid[o].[end if]".
     standard report taking rule response (B) is "[The actor] [if dialecto sudamericano]toma[otherwise]coge[end if] [the noun].".
+    basic tangibility rule response (A) is "Debes nombrar algo con más sustancia que [the noun].".
+    basic tangibility rule response (B) is "Debes nombrar algo con más sustancia que [the second noun].".
 
 
 [ Removing it from ]
