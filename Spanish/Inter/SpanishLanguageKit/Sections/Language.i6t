@@ -176,6 +176,10 @@ el diccionario.
     EspanolAInformes(buffer, parse);
 ];
 
+[ LanguageRefers x y; return -1; ];
+
+[ LanguagePrintShortName obj; rfalse; ];
+
 @h EspanolAInformes.
 La función que verdaderamente hace la traducción es la siguiente. Ha
 sido separada de LanguageToInformese porque es llamada también desde
