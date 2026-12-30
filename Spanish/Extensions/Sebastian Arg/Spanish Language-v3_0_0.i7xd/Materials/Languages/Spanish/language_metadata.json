@@ -1,0 +1,8 @@
+{
+  "is": { "type": "language", "title": "Spanish" },
+  "language-details": {
+    "supports": ["played"],
+    "translated-name": "Español",
+    "iso-639-1-code": "es"
+  }
+}

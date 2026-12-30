@@ -4,5 +4,11 @@
         "title": "Spanish Language",
         "author": "Sebastian Arg",
         "version": "3.0.0"
-    }
+    },
+    "needs": [ {
+        "need": {
+        "type": "kit",
+        "title": "SpanishLanguageKit"
+        }
+    } ]
 }
