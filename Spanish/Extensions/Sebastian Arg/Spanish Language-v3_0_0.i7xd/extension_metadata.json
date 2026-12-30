@@ -7,8 +7,8 @@
     },
     "needs": [ {
         "need": {
-        "type": "kit",
-        "title": "SpanishLanguageKit"
+            "type": "kit",
+            "title": "SpanishLanguageKit"
         }
     } ]
 }
