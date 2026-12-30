@@ -1,54 +1,38 @@
-Printing Template.
+Printing.
 
-Language specific replacements for some WorldModelKit/Printing functions
-
-@h Banner.
-Using spanish particle " por ".
-
-=
-[ SpanishBanner;
-   BeginActivity(PRINTING_BANNER_TEXT_ACT);
-   if (ForActivity(PRINTING_BANNER_TEXT_ACT) == false) {
-	   	VM_Style(HEADER_VMSTY);
-		TEXT_TY_Say(Story);
-		VM_Style(NORMAL_VMSTY);
-		new_line;
-		TEXT_TY_Say(Headline);
-		if (KIT_CONFIGURATION_BITMAP & STORY_AUTHOR_TCBIT) {
-			print " por "; TEXT_TY_Say(Story_Author);
-		}
-		new_line;
-		VM_Describe_Release();
-		print " / Inform 7 v", (PrintI6Text) I7_VERSION_NUMBER;
-		#Ifdef DEBUG;
-		print " / D";
-		#Endif; ! DEBUG
-		new_line;
-    }
-    EndActivity(PRINTING_BANNER_TEXT_ACT);
-];
+Language specific replacements for some BasicInformKit/Printing functions
 
 @h Object Names III.
 The routines accessible from outside this segment.
 
 =
-[ SpanishIndefArt obj i s;
-	if (obj == 0) { LIST_WRITER_INTERNAL_RM('Y'); rtrue; }
-    i = indef_mode; indef_mode = true; s = self; self = obj;
-    if (obj has proper) { indef_mode = NULL; print "a ", (PSN__) obj; indef_mode = i; self = s; return; } !infsp
-    if ((obj provides article) && (TEXT_TY_Compare(obj.article, EMPTY_TEXT_VALUE) ~= 0)) {
-        PrintOrRun(obj, article, true); print " ", (PSN__) obj; indef_mode = i; self = s;
-        return;
+[ SpanishIndefArt obj;
+	if (~~obj) { LIST_WRITER_INTERNAL_RM('Y'); rtrue; }
+    @push indef_mode;
+    @push self;
+    indef_mode = true;
+    self = obj;
+    if (obj has proper) {
+        indef_mode = NULL;
+        print "a ", (PSN__) obj; !infsp
     }
-    PrefaceByArticle(obj, 2); indef_mode = i; self = s;
+    else if ((obj provides article) && (TEXT_TY_Compare(obj.article, EMPTY_TEXT_VALUE) ~= 0)) {
+        PrintOrRun(obj, article, true);
+        print " ", (PSN__) obj;
+    }
+    else {
+        PrefaceByArticle(obj, 2);
+    }
+    @pull self;
+    @pull indef_mode;
 ];
 
 
-@p Object Names II.
+@h Object Names II.
 
 =
 
-[ SpanishPrefaceByArticle obj acode pluralise capitalise  i artform findout artval;
+[ SpanishPrefaceByArticle obj acode pluralise capitalise  i artform findout artval length;
     if (obj provides articles) {
         artval=(obj.&articles)-->(acode+short_name_case*LanguageCases);
         if (capitalise)
@@ -85,24 +69,33 @@ The routines accessible from outside this segment.
     #Endif; ! LanguageContractionForms
 
     #Ifdef TARGET_ZCODE;
-    if (standard_interpreter ~= 0 && findout) {
-        StorageForShortName-->0 = 160;
-        @output_stream 3 StorageForShortName;
-        if (pluralise) print (number) pluralise; else print (PSN__) obj;
-        @output_stream -3;
+    if (findout) {
+        if (pluralise)
+            length = VM_PrintToBuffer(StorageForShortName, SHORT_NAME_BUFFER_LEN, LanguageNumber, pluralise);
+        else
+            length = VM_PrintToBuffer(StorageForShortName, SHORT_NAME_BUFFER_LEN, PSN__, obj);
         acode = acode + 3*LanguageContraction(StorageForShortName + 2);
     }
     #Ifnot; ! TARGET_GLULX
     if (findout) {
         if (pluralise)
-            Glulx_PrintAnyToArray(StorageForShortName, 160, EnglishNumber, pluralise);
+            length = Glulx_PrintAnyToArrayUni(StorageForShortName, SHORT_NAME_BUFFER_LEN, LanguageNumber, pluralise);
         else
-            Glulx_PrintAnyToArray(StorageForShortName, 160, PSN__, obj);
+            length = Glulx_PrintAnyToArrayUni(StorageForShortName, SHORT_NAME_BUFFER_LEN, PSN__, obj);
+        if (length > SHORT_NAME_BUFFER_LEN) length = SHORT_NAME_BUFFER_LEN;
         acode = acode + 3*LanguageContraction(StorageForShortName);
     }
     #Endif; ! TARGET_
 
+    ! Spanish has LanguageContractionForms = 1, so findout stays false and the
+    ! article choice goes straight to the direct name print below.
+
     Cap (artform-->acode, ~~capitalise); ! print article
     if (pluralise) return;
+    #ifdef TARGET_GLULX;
+    if (findout) glk_put_buffer_uni(StorageForShortName, length);
+    else print (PSN__) obj;
+    #ifnot; ! TARGET_ZCODE
     print (PSN__) obj;
+    #endif;
 ];

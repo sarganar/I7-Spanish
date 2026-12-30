@@ -1,4 +1,4 @@
-Language Template.
+Language.
 
 The fundamental definitions needed by the parser and the verb
 library in order to specify the language of play -- that is, the language
@@ -8,6 +8,12 @@ used for communications between the story file and the player.
 
 =
 Constant SPANISHLANGUAGEKIT = 1;
+Constant CAPTURE_BUFFER_LEN = SpanishLanguageKit`CAPTURE_BUFFER_LEN_CFGV;
+
+@h Initialisation.
+
+=
+[ LanguageInitialise; ];
 
 @h Vocabulary.
 
@@ -37,7 +43,7 @@ Constant ME1__WD      = '-me';
 Constant ME2__WD      = '-te';
 Constant ME3__WD      = '-se';
 Constant OF1__WD      = '.de';       ! no usados nunca, pues provocan
-Constant OF2__WD      = '.de';       ! interferencia con la preposición "de"
+Constant OF2__WD      = '.de';       ! interferencia con la preposiciÃ³n "de"
 Constant OF3__WD      = '.de';       ! usada por algunos verbos, como en
 Constant OF4__WD      = '.de';       ! "saca objeto de la caja"
 Constant OTHER1__WD    = 'otro';
@@ -55,7 +61,7 @@ Constant NO2__WD      = 'no';
 Constant NO3__WD      = 'no';
 Constant YES1__WD      = 's//';
 Constant YES2__WD      = 'si';
-Constant YES3__WD      = 'sí';
+Constant YES3__WD      = 'sÃ­';
 
 Constant AMUSING__WD = 'curiosidades';
 Constant FULLSCORE1__WD  = 'puntuacion';
@@ -82,7 +88,7 @@ Array LanguagePronouns table
     '-las'	$$000010000010                    NULL
     '-le'	$$110000110000                    NULL
     '-les'	$$000110000110                    NULL
-    'él'		$$100000100000                    NULL
+    'Ã©l'		$$100000100000                    NULL
     'ella'	$$010000010000                    NULL
     'ellos'	$$000100000100                    NULL
     'ellas'	$$000010000010                    NULL;
@@ -96,8 +102,8 @@ Array LanguageDescriptors table
     !              seguirles:	  descriptor:       con:
     !          a     i
     !          s  p  s  p
-    !          mfnmfnmfnmfn                 
-    
+    !          mfnmfnmfnmfn
+
     'mi'	$$110110110110    POSSESS_PK      0
 !    'este'	$$100000100000    POSSESS_PK      0 ! Mel Hython: para evitar problemas con direccion 'este'
     'estos'	$$000100000100    POSSESS_PK      0
@@ -117,7 +123,7 @@ Array LanguageDescriptors table
     'una'	$$010000010000    INDEFART_PK     NULL
     'unos'	$$000100000100    INDEFART_PK     NULL
     'unas'	$$000010000010    INDEFART_PK     NULL
-    'algún'	$$100000100000    INDEFART_PK     NULL
+    'algÃºn'	$$100000100000    INDEFART_PK     NULL
    'algunos' $$000100000100    INDEFART_PK     NULL
    'algunas' $$000010000010    INDEFART_PK     NULL
  'encendido' $$100000100000    LIGHTED_PK             NULL
@@ -136,7 +142,7 @@ Array LanguageNumbers table
     'un' 1 'uno' 1 'una' 1 'dos' 2 'tres' 3 'cuatro' 4 'cinco' 5
     'seis' 6 'siete' 7 'ocho' 8 'nueve' 9 'diez' 10
     'once' 11 'doce' 12 'trece' 13 'catorce' 14 'quince' 15
-    'dieciséis' 16 'diecisiete' 17 'dieciocho' 18 'diecinueve' 19
+    'diecisÃ©is' 16 'diecisiete' 17 'dieciocho' 18 'diecinueve' 19
     'veinte' 20;
 
 
@@ -161,19 +167,23 @@ Array LanguageNumbers table
 @h Translation.
 Esta parte es interesante. Debe separar los sufijos pronominales
 como en "cogela" "mirale", claro que no basta con ver si las dos
-últimas letras del verbo son "la" "le", etc, pues el verbo podría
-terminar de forma "natural" en esas letras (como en "habla"). Así
-que hay que separar el sufijo sólo si el verbo no ha sido hallado en
+Ãºltimas letras del verbo son "la" "le", etc, pues el verbo podrÃ­a
+terminar de forma "natural" en esas letras (como en "habla"). AsÃ­
+que hay que separar el sufijo sÃ³lo si el verbo no ha sido hallado en
 el diccionario.
 =
 [ LanguageToInformese ;
     EspanolAInformes(buffer, parse);
 ];
 
+[ LanguageRefers x y; return -1; ];
+
+[ LanguagePrintShortName obj; rfalse; ];
+
 @h EspanolAInformes.
-La función que verdaderamente hace la traducción es la siguiente. Ha
-sido separada de LanguageToInformese porque es llamada también desde
-LanguageIsVerb, pero recibe un buffer diferente para procesar. 
+La funciÃ³n que verdaderamente hace la traducciÃ³n es la siguiente. Ha
+sido separada de LanguageToInformese porque es llamada tambiÃ©n desde
+LanguageIsVerb, pero recibe un buffer diferente para procesar.
 
 =
 [ EspanolAInformes buf pars x i word at len romper_en siguiente retokenise at2 hecho; !    print "   EspanolAInformes called^"; ! infsp debug
@@ -189,14 +199,14 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
           print "Buffer recibido: |";
 		ImprimeTodoElBuffer(buf);
           print "|^  ";
-    } 
+    }
 #endif;
     if (quitacentos) QuitarAcentos(buf, pars);
 
      for (x=1:x<=tokenCount(pars):x++) ! para cada token
     {
 	    word = tokenDict (pars,x); !dictionary value of token 1,2,3...
-	    at = tokenPos (pars,x); ! position in buffer of token 1,2,3... 
+	    at = tokenPos (pars,x); ! position in buffer of token 1,2,3...
 	    len = tokenLen (pars,x);! length in chars of token 1,2,3...
 
 #ifdef DEBUG;
@@ -204,10 +214,10 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
           print "Palabra ",x," : ";
           if (word==0)
             print "<no comprendida>";
-          else 
+          else
             print (address) word," ^";
           print " ^";
-        }        
+        }
 #endif;
 
 	if (dialecto_sudamericano && (word == 'coge'))
@@ -220,32 +230,32 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
 	  if (dialecto_sudamericano == 1)  ! [071030_git]
 	  {
 	    print "[Este juego utiliza por defecto el dialecto sudamericano,
-		    por lo que aquí COGER es entendido como una palabra
+		    por lo que aquÃ­ COGER es entendido como una palabra
 		    malsonante. Por favor, utiliza TOMAR en su lugar, o bien
 		    elige el dialecto castellano con DIALECTO CASTELLANO.]^";
 	    dialecto_sudamericano = 2;
 	  }
 	}
-    
+
     if (word=='del' or 'al'){
         buf->(at+len-1)=' ';    ! convertir "del" "al" en "de"
                                 ! "a" respectivamente
         retokenise=1;
     }
-    
+
 
     ! Si el jugador ha escrito "no", y previamente el programador
-    ! había puesto a 1 el flag "PreguntaSiNo" (que indica que
-    ! acaba de hacerse una pregunta que podría admitir NO como
+    ! habÃ­a puesto a 1 el flag "PreguntaSiNo" (que indica que
+    ! acaba de hacerse una pregunta que podrÃ­a admitir NO como
     ! respuesta), en ese caso cambiamos "no" por "xo". La
-    ! gramática define el verbo "xo" para generar la acción NO
-    ! (negar), y así lo distinguimos de la acción "Ir noroeste"
+    ! gramÃ¡tica define el verbo "xo" para generar la acciÃ³n NO
+    ! (negar), y asÃ­ lo distinguimos de la acciÃ³n "Ir noroeste"
     if ((word=='no')&&(PreguntaSiNo==1)){
         buf->(at+len-1)='x';
         PreguntaSiNo=0;
         retokenise=1;
     }
-        
+
     ! "pegar" las expresiones "y luego" "y despues" "y entonces"
     ! para que queden "yluego" "ydespues" "yentonces"
     ! que es como las reconoce el parser
@@ -253,9 +263,9 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
        siguiente= tokenDict (pars,x+1); ! palabra siguiente
 
 	    if (siguiente==DESPUES11_WD or DESPUES21_WD or DESPUES31_WD){
-	        at2 = tokenPos (pars,x+1); ! position in buffer of token 1,2,3... 
+	        at2 = tokenPos (pars,x+1); ! position in buffer of token 1,2,3...
             for (i=0:i<tokenLen(pars,x+1):i++){
-                buf->(at2+i) = ' '; ! borrar palabra 'entonces' (pisándola con espacios)
+                buf->(at2+i) = ' '; ! borrar palabra 'entonces' (pisÃ¡ndola con espacios)
 	        }
             buf->(at+len)='l'; ! agregar 'luego' inmediatamente despues de 'y', formando 'yluego'
             buf->(at+len+1)='u';
@@ -270,10 +280,10 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
 		        print "Buffer recibido: |";
 		        ImprimeTodoElBuffer(buf);
 		        print "|^  ";
-	        } 
+	        }
 #endif;
         }
-    }     
+    }
 
     ! [INFSP fix] Tambien si el token es MAS LARGO que una palabra de
     ! diccionario (DICT_WORD_SIZE): ahi 'word' encajo con la forma
@@ -288,8 +298,8 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
             ImprimeBuffer(buf, at, len);
             print "|^";
         }
-#endif;        
-        if (len > 2) !sólo si tiene más de tres letras
+#endif;
+        if (len > 2) !sÃ³lo si tiene mÃ¡s de tres letras
         {
            romper_en=0;
            if ((buf->(at+len-1)=='s') &&
@@ -301,12 +311,12 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
             romper_en=2;
            if ((buf->(at+len-1)=='e') &&
             (buf->(at+len-2)=='m' or 't' or 's'))
-            romper_en=2;  ! [001108] Antes ponía == ¡seré burro!
-           if (romper_en) 
+            romper_en=2;  ! [001108] Antes ponÃ­a == Â¡serÃ© burro!
+           if (romper_en)
            {
             ! [990524]
             ! Antes de modificar el buffer, comprobemos si
-            ! servirá para algo, es decir, si la palabra que
+            ! servirÃ¡ para algo, es decir, si la palabra que
             ! queda una vez separado el sufijo existe en el
             ! diccionario y es un verbo
             i=DictionaryLookup(buf+at, len-romper_en);
@@ -336,19 +346,19 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
        VM_Tokenise(buf, pars);
 
     ArreglarLosY(buf, pars);
-    
+
     ! Como paso final, quitamos las palabras que aparezcan dos veces
     ! seguidas. Esto puede ocurrir si el jugador teclea un comando
-    ! incompleto, como "MIRA HACIA", y el parser le pregunta "¿Hacia
+    ! incompleto, como "MIRA HACIA", y el parser le pregunta "Â¿Hacia
     ! donde quieres mirar?" y el jugador responde "HACIA EL NORTE". En
-    ! este caso se construiría la orden concatenada: "MIRA HACIA HACIA
+    ! este caso se construirÃ­a la orden concatenada: "MIRA HACIA HACIA
     ! EL NORTE".
     if (PreguntaCualExactamente==1){
         !print "PreguntaCualExactamente:",PreguntaCualExactamente;!debug
         PreguntaCualExactamente=0;
         EliminarDuplicados(buf, pars);
     }
-    
+
 #ifdef DEBUG;
     if (parser_trace>=7){
        print "Buffer traducido a informese: ^|";
@@ -360,21 +370,21 @@ LanguageIsVerb, pero recibe un buffer diferente para procesar.
 ];
 
 
-@h Globales específicas de InformatE!
+@h Globales especÃ­ficas de InformatE.
 
 =
 global PreguntaCualExactamente = 0;
-	! Esta variable se pone a 1 cuando se le pregunta al jugador ¿Cuál
+	! Esta variable se pone a 1 cuando se le pregunta al jugador Â¿CuÃ¡l
 	! exactamente...? esto indica que puede ser necesario re-traducir la
-	! respuesta que el jugador dé, ya que puede que simplemente el jugador
+	! respuesta que el jugador dÃ©, ya que puede que simplemente el jugador
 	! cambie de idea y en lugar de responder a nuestra pregunta introduzca
 	! un comando completamente nuevo.
 
 global PreguntaSiNo = 0;
 	! Esta variable debe ponerse a 1 manualmente si queremos que el verbo
 	! 'no' sea accesible como respuesta (y no como punto cardinal). La
-	! variable sólo afecta a la siguiente respuesta del jugador y vuelve a
-	! hacerse cero automáticamente.
+	! variable sÃ³lo afecta a la siguiente respuesta del jugador y vuelve a
+	! hacerse cero automÃ¡ticamente.
 
 Global quitacentos = 1;
 
@@ -398,28 +408,34 @@ Property irrelevante alias name;
 =
 Constant LanguageAnimateGender   = male;
 Constant LanguageInanimateGender = male;
+Constant CDEFART_INDEX = 0;
+Constant DEFART_INDEX = 1;
+Constant CINDEFART_INDEX = 2;
 
-Constant LanguageContractionForms = 1;     ! Para el español
-! No se produce contracción del artículo. Sólo de las preposiciones
-! como en "del" y "al", pero eso no está contemplado por el manual
+
+Constant LanguageContractionForms = 1;     ! Para el espaÃ±ol
+! No se produce contracciÃ³n del artÃ­culo. SÃ³lo de las preposiciones
+! como en "del" y "al", pero eso no estÃ¡ contemplado por el manual
 ! del traductor, por lo que es necesario otro tipo de truco
 
-[ LanguageContraction ;
+Constant LanguageCases = 1;                ! NÃºmero de casos para artÃ­culo, sÃ³lo hay uno en espaÃ±ol
+
+[ LanguageContraction text ch;
     return 0;
 ];
 
 
 Array LanguageArticles -->
-    ! Forma de contracción 0:
-    ! Cdef   Def  Indef  
-    "El " "el " "un "    
-    "La " "la " "una "   
-    "Los " "los " "unos "  
+    ! Forma de contracciÃ³n 0:
+    ! Cdef   Def  Indef
+    "El " "el " "un "
+    "La " "la " "una "
+    "Los " "los " "unos "
     "Las " "las " "unas ";
 
                    !             a           i
                    !             s     p     s     p
-                   !             m f n m f n m f n m f n                 
+                   !             m f n m f n m f n m f n
 Array LanguageGNAsToArticles --> 0 1 0 2 3 2 0 1 0 2 3 2;
 
 @h Commands.
@@ -444,7 +460,7 @@ Constant RESP_FAIL  = 0;
 
 !LanguageVerb: usado en pregunta para esclarecer comando
 !       si es verbo: lo imprime, retorna true
-!       si no es verbo: retorna false 
+!       si no es verbo: retorna false
 [ LanguageVerb potential_verb aux res;
 
     !print "^   LanguageVerb: ^"; ! infsp debug
@@ -452,17 +468,17 @@ Constant RESP_FAIL  = 0;
 
 !   : Check if is VerboIrregular
 
-    res = ImprimirIrregular(potential_verb); 
+    res = ImprimirIrregular(potential_verb);
     if ( res ~= RESP_FAIL ) rtrue;
-    
+
     !print "^   LanguageVerb: Verbo no es irregular.^"; ! infsp debug
-      
-    ! Tatar de matchear con la brújula - 807.7 infsp
+
+    ! Tatar de matchear con la brÃºjula - 807.7 infsp
 !    objectloop (aux in Compass){
 !        if (WordInProperty(potential_verb, aux, name)) {
-!          print "ir hacia algún lado";
-!          rtrue; ! no avanzar más en la rutina
-!        }    
+!          print "ir hacia algÃºn lado";
+!          rtrue; ! no avanzar mÃ¡s en la rutina
+!        }
 !    }
 
 !   : Check if is special cases
@@ -471,7 +487,7 @@ Constant RESP_FAIL  = 0;
       'mete': print "meter"; rtrue;
       'x//':   print "examinar";rtrue;
     }
-    
+
 
 !   : Check if is reflexive verb (-te)
 
@@ -493,15 +509,15 @@ Constant RESP_FAIL  = 0;
 #endif;
 #ifdef TARGET_GLULX;
     aux=Glulx_PrintAnyToArray(texto_impreso, 50, potential_verb);
-    
+
     if ((texto_impreso->(aux-1)=='e')&&
-        (texto_impreso->(aux-2) == 't' or 's' or 'm')) 
+        (texto_impreso->(aux-2) == 't' or 's' or 'm'))
     {
        if (actor ~= player) print "se";
         else print (string) PARTICULA_TE;
     }
 #endif;
-    
+
     rfalse;
 
 ];
@@ -512,7 +528,7 @@ Constant RESP_FAIL  = 0;
         'anda' or 'corre' or 'vuelve' or 'ir')
         rtrue;
     rfalse;
-]; 
+];
 
 
 [ LanguageVerbMayBeName w;
@@ -525,12 +541,12 @@ Constant RESP_FAIL  = 0;
 
 
 =
-! Definimos una función para imprimir el verbo coger. Esto hace más fácil
-! la adaptación de los juegos a los dialectos sudamericanos, en los
+! Definimos una funciÃ³n para imprimir el verbo coger. Esto hace mÃ¡s fÃ¡cil
+! la adaptaciÃ³n de los juegos a los dialectos sudamericanos, en los
 ! que debe usarse "tomar" en lugar de "coger"
-! 
+!
 ! La variable global que elige el dialecto se fija en tiempo de
-! ejecución con el meta-verbo "dialecto". También puede fijarse en
+! ejecuciÃ³n con el meta-verbo "dialecto". TambiÃ©n puede fijarse en
 ! Initialize para que su valor por defecto sea 1.
 !
 [ coge sufijo;
@@ -541,7 +557,7 @@ Constant RESP_FAIL  = 0;
        print (string) sufijo;
 ];
 
-! La siguiente es la versión con la primera letra mayúscula
+! La siguiente es la versiÃ³n con la primera letra mayÃºscula
 
 [ MCoge sufijo;
     if (dialecto_sudamericano)
@@ -551,7 +567,7 @@ Constant RESP_FAIL  = 0;
        print (string) sufijo;
 ];
 
-! Y finalmente una versión con todo mayúsculas
+! Y finalmente una versiÃ³n con todo mayÃºsculas
 
 [ MMCoge sufijo;
     if (dialecto_sudamericano)
@@ -561,25 +577,25 @@ Constant RESP_FAIL  = 0;
        print (string) sufijo;
 ];
 
-! Funciones para manejar concordancias de género y número en los
-! mensajes de respuesta genéricos.
+! Funciones para manejar concordancias de gÃ©nero y nÃºmero en los
+! mensajes de respuesta genÃ©ricos.
 !
-! o -> escribe la terminación -o -a -os -as según el género y número
+! o -> escribe la terminaciÃ³n -o -a -os -as segÃºn el gÃ©nero y nÃºmero
 ! del objeto recibido, para hacer concordar los adjetivos.
 !
-! n -> escribe la terminación -"" -n según el número del objeto, para
+! n -> escribe la terminaciÃ³n -"" -n segÃºn el nÃºmero del objeto, para
 ! hacer concordar el verbo en plural.
 !
-! esta -> escribe "está" o "están" según el número del objeto.
+! esta -> escribe "estÃ¡" o "estÃ¡n" segÃºn el nÃºmero del objeto.
 !
-! del -> escribe "del" "de la" "de los" "de las" según el género y
-! número del objeto. En realidad, determina qué artículo habría de ir
-! y si éste es "el" realiza la contracción "del".
+! del -> escribe "del" "de la" "de los" "de las" segÃºn el gÃ©nero y
+! nÃºmero del objeto. En realidad, determina quÃ© artÃ­culo habrÃ­a de ir
+! y si Ã©ste es "el" realiza la contracciÃ³n "del".
 !
 ! al -> como del, pero con "al" "a la" "a los" "a las".
 !
-! lo -> Escribe "lo" "la" "le" "los" "las" "les" (proname) según el
-! género y número del objeto y según sea animate o no.
+! lo -> Escribe "lo" "la" "le" "los" "las" "les" (proname) segÃºn el
+! gÃ©nero y nÃºmero del objeto y segÃºn sea animate o no.
 !
 
 [ o obj gna;
@@ -619,7 +635,7 @@ Constant RESP_FAIL  = 0;
 ];
 
 [ esta obj;
-    print "está", (n) obj;
+    print "estÃ¡", (n) obj;
 ];
 
 [ es obj;
@@ -654,7 +670,7 @@ Constant RESP_FAIL  = 0;
 ];
 
 [ un obj;
-    if (obj has proper) print "a "; ![infsp] ya se incluyó esta linea en el hackeo de Indefart.
+    if (obj has proper) print "a "; ![infsp] ya se incluyÃ³ esta linea en el hackeo de Indefart.
     print (a) obj;
 ];
 
@@ -671,18 +687,18 @@ Constant RESP_FAIL  = 0;
     print (number) obj;
 ];
 
-! "al" y "del" plantean un bonito problema. La contracción debe
-! producirse si el artículo es "el", pero esto no se sabe consultando
+! "al" y "del" plantean un bonito problema. La contracciÃ³n debe
+! producirse si el artÃ­culo es "el", pero esto no se sabe consultando
 ! el GNA, pues hay palabras como "aguila" que son femeninas y no
-! obstante usan "el" como artículo.
-! El truquillo consiste en llamar a (the) para averiguar qué artículo
-! se imprimiría (pero capturando la salida de ese print y guardándola
-! en una variable). Si el artículo en cuestión empieza por 'e', se
-! produce la contracción.
+! obstante usan "el" como artÃ­culo.
+! El truquillo consiste en llamar a (the) para averiguar quÃ© artÃ­culo
+! se imprimirÃ­a (pero capturando la salida de ese print y guardÃ¡ndola
+! en una variable). Si el artÃ­culo en cuestiÃ³n empieza por 'e', se
+! produce la contracciÃ³n.
 !
 ! Para capturar la salida a una variable, es necesario descender al
-! lenguaje ensamblador de la Z machine. Este truco lo aprendí del
-! Designers manual (respuesta al ejercicio 96, página 249)
+! lenguaje ensamblador de la Z machine. Este truco lo aprendÃ­ del
+! Designers manual (respuesta al ejercicio 96, pÃ¡gina 249)
 !
 [ del_ obj;
     if (obj has proper) {        ! 030305
@@ -690,7 +706,7 @@ Constant RESP_FAIL  = 0;
             rtrue;
     }
 !print " (del) "; ! infsp debug
-                
+
 #ifdef TARGET_ZCODE;
     texto_impreso-->0 = 50;
     @output_stream 3 texto_impreso;
@@ -702,16 +718,16 @@ Constant RESP_FAIL  = 0;
     Glulx_PrintAnyToArray(texto_impreso, 50, PrefaceByArticle, obj, 1, -1);
     if (texto_impreso->0 == 'e') print "d";
     else print "de ";
-#endif;    
+#endif;
     if (obj hasnt proper) PrefaceByArticle(obj, 1, -1);
 ];
 
-! Con "al" el truco es más complejo, ya que si el artículo impreso por
+! Con "al" el truco es mÃ¡s complejo, ya que si el artÃ­culo impreso por
 ! el_ empieza por "e", hay que cambiar esta "e" por una "a". Y si no
 ! empieza por "e" hay que poner una "a" delante.
-! Además debemos capturar el caso de que no se imprima artículo alguno
+! AdemÃ¡s debemos capturar el caso de que no se imprima artÃ­culo alguno
 ! (si el objeto proporciona una propiedad "articulos" con cadenas
-! vacías).
+! vacÃ­as).
 !------------------------------------------------------------------------------
 ! ELIUK BLAU: He re-implementado la rutina para permitir que la primera letra
 ! se imprima en mayuscula si se activa el argumento 'flag' durante la llamada.
@@ -727,12 +743,12 @@ Constant RESP_FAIL  = 0;
       Glulx_PrintAnyToArray(texto_impreso, 50, DefArt, obj);! 070809 infsp fix: corrige mal funcionamiento con Propios - gracias Eliuk
       ! print "^  ";for (i=0:i<2:i++) print (char)texto_impreso->i;print "   "; ! infsp debug
     #endif; !TARGET_
-    
+
     ! ELIUK: aqui se decide si se pone mayuscula o no
     if (flag) { print "A"; } ! 'flag' activado
     else { print "a"; }      ! 'flag' desactivado
 
-    ! ELIUK: completamos el resto del texto que se imprimira finalmente
+    ! ELIUK: completamos el resto del texto que se imprimirÃ¡ finalmente
     #ifdef TARGET_ZCODE;
       if (texto_impreso->2 == 'e') { print "l "; }
       else {
@@ -817,7 +833,7 @@ Constant RESP_FAIL  = 0;
 #Ifnot; ! TARGET_GLULX
 	return pars-->(3*w);
 #Endif; ! TARGET_
-]; 
+];
 
 [ tokenCount pars; ! how many tokens there are
 #Ifdef TARGET_ZCODE;
@@ -838,7 +854,7 @@ Constant RESP_FAIL  = 0;
 ];
 
 !------------------------------------
-! Funciones de ayuda a la depuración
+! Funciones de ayuda a la depuraciÃ³n
 !------------------------------------
 
 #IFDEF DEBUG;
@@ -874,9 +890,9 @@ Constant RESP_FAIL  = 0;
 ! lugar tiene esa palabra en su campo nombre, name_f...
 !
 ! Es usada por la rutina ArreglarLosY, pues se mira si la palabra que
-! viene detrás de la Y es un nombre, y si lo es, si es aplicable a algún
-! objeto cercano. Observar que fallará en los objetos que proporcionen
-! su propio parse_name. 
+! viene detrÃ¡s de la Y es un nombre, y si lo es, si es aplicable a algÃºn
+! objeto cercano. Observar que fallarÃ¡ en los objetos que proporcionen
+! su propio parse_name.
 !----------------------------------------------------------------
 [ EncajeSimplon w donde i;
   objectloop(i in donde) {
@@ -890,27 +906,27 @@ Constant RESP_FAIL  = 0;
 !----------------------------------------------------------------
 ! QuitarAcentos
 !
-! La siguiente función prueba a quitar los acentos de las palabras que
+! La siguiente funciÃ³n prueba a quitar los acentos de las palabras que
 ! no hayan podido ser interpretadas. De este modo, el jugador puede usar
 ! o no los acentos. Para ello el juego debe definir las palabras sin acentos
 ! por ejemplo:
-! object sillon "sillón confortable"
+! object sillon "sillÃ³n confortable"
 ! with name 'sillon' 'confortable'
 !
 ! Si el jugador pone: "mira sillon", la palabra encaja directamente y es
-! comprendida. Si pone "mira sillón", no es comprendida, de modo que se
+! comprendida. Si pone "mira sillÃ³n", no es comprendida, de modo que se
 ! le quita el acento y se reintenta el parsing.
 !
 ! Este caso no es especialmente importante, pues el programador
-! siempre puede definir 'sillon' y 'sillón', ambos como nombres para
-! el objeto. Pero el asunto es más importante para el caso de los
-! verbos, ya que si el jugador teclea "cógelo" este es separado en
-! "cóge" y "-lo" y el verbo "cóge" (con acento) no sería
+! siempre puede definir 'sillon' y 'sillÃ³n', ambos como nombres para
+! el objeto. Pero el asunto es mÃ¡s importante para el caso de los
+! verbos, ya que si el jugador teclea "cÃ³gelo" este es separado en
+! "cÃ³ge" y "-lo" y el verbo "cÃ³ge" (con acento) no serÃ­a
 ! comprendido.
 !
-! La llamada a esta función puede desactivarse con el comando de
-! debugging "acentos sí" de modo que los acentos que teclee el jugador
-! no serán eliminados (con propósitos de depuración)
+! La llamada a esta funciÃ³n puede desactivarse con el comando de
+! debugging "acentos sÃ­" de modo que los acentos que teclee el jugador
+! no serÃ¡n eliminados (con propÃ³sitos de depuraciÃ³n)
 
 [ QuitarAcentos buf pars x i word at len;
 
@@ -921,13 +937,13 @@ Constant RESP_FAIL  = 0;
           print "Buffer recibido: |";
              ImprimeTodoElBuffer(buf);
           print "|^";
-    } 
+    }
 #endif;
 
-    VM_Tokenise(buf, pars); 
+    VM_Tokenise(buf, pars);
     for (x=1:x<=tokenCount(pars):x++){ ! para cada token
         word = tokenDict (pars,x); !dictionary value of token 1,2,3...
-	    at = tokenPos (pars,x); ! position in buffer of token 1,2,3... 
+	    at = tokenPos (pars,x); ! position in buffer of token 1,2,3...
 	    len = WordLength (x);! length in chars of token 1,2,3...
 
 	    if (word==0){ ! no comprendida
@@ -942,20 +958,20 @@ Constant RESP_FAIL  = 0;
 		    for (i=at:i<at+len:i++)
 		        switch(buf->i)
 		        {
-			        'á': buf->i='a';
-			        'é': buf->i='e';
-			        'ë': buf->i='e';
-			        'í': buf->i='i';
-			        'ó': buf->i='o';
-			        'ú': buf->i='u';
-			        'ü': buf->i='u';
-			        'ñ': buf->i='n'; 
+			        'Ã¡': buf->i='a';
+			        'Ã©': buf->i='e';
+			        'Ã«': buf->i='e';
+			        'Ã­': buf->i='i';
+			        'Ã³': buf->i='o';
+			        'Ãº': buf->i='u';
+			        'Ã¼': buf->i='u';
+			        'Ã±': buf->i='n';
 		!             '?': buf->i=' ';
 		!             '?': buf->i=' ';
 		!             '!': buf->i=' ';
-		!         '?': buf->i=' ' ;    
+		!         '?': buf->i=' ' ;
 		        }
-            VM_Tokenise(buf, pars); 
+            VM_Tokenise(buf, pars);
         }
     }
 
@@ -968,7 +984,7 @@ Constant RESP_FAIL  = 0;
 #endif;
 ];
 
-Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformATE!";
+Constant LanguageVersion = "  - LibrerÃ­a I6 EspaÃ±ola 1010.29, basada en InformATE!";
 
 ! Definicion de bufferaux y parseraux, usados en DictionaryLookup [001115]
 #ifdef TARGET_ZCODE;
@@ -980,13 +996,13 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 #endif; ! TARGET_
 
 ! Tremendo bug corregido. Antes usaba el buffer buf2, el cual usa
-! tambien el parser para leer commandos incompletos del estilo de "¿a
+! tambien el parser para leer commandos incompletos del estilo de "Â¿a
 ! cual te refieres exactamente?"
 ! Este bug estaba en la libreria original, pero nunca aparecia porque
 ! apenas se usa DictionaryLookup. En cambio InformATE lo usa para
-! comprobar si quitando la R a un verbo se obtiene una palabra válida.
+! comprobar si quitando la R a un verbo se obtiene una palabra vÃ¡lida.
 !
-! [Gracias a Presi por detectarlo] 
+! [Gracias a Presi por detectarlo]
 [ DictionaryLookup texto longitud
     i;
 
@@ -1008,7 +1024,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
         print "|^";
     }
 #endif;
-	VM_Tokenise(bufferaux,parseaux); ! procesar texto de bufferaux, el resultado está en parseaux-->1
+	VM_Tokenise(bufferaux,parseaux); ! procesar texto de bufferaux, el resultado estÃ¡ en parseaux-->1
 	return parseaux-->1; ! retornar address del token encontrado (-1 si falla)
 ];
 
@@ -1024,15 +1040,15 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
         ! [010515] arreglado bug. at y len no apuntaban a la
         ! palabra siguiente, sino a la propia 'y', por lo que no
         ! eran reconocidos los verbos en infinitivo
-		at = tokenPos (pars,x+1); ! position in buffer of token siguiente 
+		at = tokenPos (pars,x+1); ! position in buffer of token siguiente
 		len = tokenLen (pars,x+1);! length in chars of token siguiente
 
-        ! [010515] Añadido. Si la palabra es noun, se retorna
-        ! (aunque pueda ser también un verbo) de este modo, en
+        ! [010515] AÃ±adido. Si la palabra es noun, se retorna
+        ! (aunque pueda ser tambiÃ©n un verbo) de este modo, en
         ! COGE VINO Y CAVA, si el juego tiene un objeto llamado
-        ! "cava", la frase será parseada como tratando de coger
+        ! "cava", la frase serÃ¡ parseada como tratando de coger
         ! dos objetos, llamados "vino" y "cava". Si el juego no
-        ! define el sustantivo "cava", la frase será parseada como
+        ! define el sustantivo "cava", la frase serÃ¡ parseada como
         ! dos acciones en secuencia <<Coger vino>> y <<Excavar>>
 		if (i && (i->#dict_par1)&128) {
 			if (EncajeSimplon(i, location)) continue;
@@ -1042,7 +1058,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 !			BuscarEntreVerbosIrregulares(buf+at, len))
 		if (i && ((i->#dict_par1)&1)||QuitandoRFinal(buf+at,len))
 		{
-			at = tokenPos (pars,x); ! position in buffer of token siguiente 
+			at = tokenPos (pars,x); ! position in buffer of token siguiente
 			buf->(at)='.';
 			retoke=true;
 		}
@@ -1060,30 +1076,30 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 		ImprimeBuffer(texto, 0, longitud);
 	    print "|^";
     }
-#endif;	
+#endif;
 	if (texto->(longitud-1)~='r')
     {
 	    if (parser_trace>=9) print "No termina en 'r'^";
 	    return 0;
     }
-    
-    i=DictionaryLookup(texto, longitud-1);     
+
+    i=DictionaryLookup(texto, longitud-1);
     if (dialecto_sudamericano && (i == 'coge'))
     {
       if (dialecto_sudamericano == 1)  ! [071030] git
       {
         print "[Este juego utiliza por defecto el dialecto sudamericano,
-                por lo que aquí COGER es entendido como una palabra
+                por lo que aquÃ­ COGER es entendido como una palabra
                 malsonante. Por favor, utiliza TOMAR en su lugar, o bien
                 elige el dialecto castellano con DIALECTO CASTELLANO.]^";
         dialecto_sudamericano = 2;
       }
       return 'jode';
-    }     
+    }
      if ((i->#dict_par1)&1) return i;
-    else 
+    else
     {
-        if (parser_trace>=9) print "Está en el diccionario, pero no es verbo.^";
+        if (parser_trace>=9) print "EstÃ¡ en el diccionario, pero no es verbo.^";
         return 0;
     }
 ];
@@ -1099,13 +1115,13 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
           print "Buffer recibido: |";
               ImprimeTodoElBuffer(buf);
           print "| (", pars->1, " palabras)^";
-    } 
+    }
 #endif;
     for (x=1:x<=tokenCount(pars):x++) ! para cada token
     {
 	word = tokenDict (pars,x); !dictionary value of token 1,2,3...
 	siguiente = tokenDict (pars,x+1); !dictionary value of token 1,2,3...
-	at = tokenPos (pars,x); ! position in buffer of token 1,2,3... 
+	at = tokenPos (pars,x); ! position in buffer of token 1,2,3...
 	len = tokenLen (pars,x);! length in chars of token 1,2,3...
     if ((word==siguiente) && (word~=0))
     {
@@ -1117,7 +1133,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
         retokenise=1;
     }
     }
-    if (retokenise) 
+    if (retokenise)
     VM_Tokenise(buf, pars);
 
 #ifdef DEBUG;
@@ -1126,29 +1142,29 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
           print "Buffer resultante: |";
         ImprimeTodoElBuffer(buf);
           print "| (", pars->1, " palabras)^";
-    } 
+    }
 #endif;
 ];
 
-! La siguiente función debe devolver si el verbo recibido es
-! reconocido o no. Se recibe el buffer completo y "pos" indica qué
+! La siguiente funciÃ³n debe devolver si el verbo recibido es
+! reconocido o no. Se recibe el buffer completo y "pos" indica quÃ©
 ! palabra dentro del buffer "pars" es el supuesto verbo.
-! Hay que devolver la dirección de diccionario del verbo en cuestión.
+! Hay que devolver la direcciÃ³n de diccionario del verbo en cuestiÃ³n.
 !
-! Lo usamos para admitir infinitivos. El método es:
+! Lo usamos para admitir infinitivos. El mÃ©todo es:
 !   Si la palabra corresponde a una palabra de diccionario, no hacemos
 !   nada (retornamos esa palabra, sin molestarnos en comprobar que sea
-!   un verbo. Ya lo hará el parser).
+!   un verbo. Ya lo harÃ¡ el parser).
 !
-!   Si la palabra no está en el diccionario, miramos si termina en
-!   'r', y de ser así se la quitamos y re-tokenizamos. Si de este modo
+!   Si la palabra no estÃ¡ en el diccionario, miramos si termina en
+!   'r', y de ser asÃ­ se la quitamos y re-tokenizamos. Si de este modo
 !   se obtiene una palabra en el diccionario, retornamos su valor (sin
-!   comprobar que sea un verbo, ya lo hará el parser).
+!   comprobar que sea un verbo, ya lo harÃ¡ el parser).
 !
 !   Si tampoco de este modo se reconoce, comparamos la palabra dada
 !   con todos los verbos irregulares conocidos. Si en uno de ellos
 !   encontramos coincidencia, retornamos el primer elemento de la
-!   propiedad "imperativo" del verbo en cuestión.
+!   propiedad "imperativo" del verbo en cuestiÃ³n.
 !
 !   En el caso de la desambiguacion, puede darse que el jugador responda
 !   con un verbo nuevo, pero con sufijo pronominal la/le/lo/me/te/se (ej. examinala)
@@ -1156,33 +1172,33 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 
 [ LanguageIsVerb buf pars pos
     i word at len;
-    
+
 #ifdef DEBUG;
     if (parser_trace>=7){ !imprimir el buffer recibido
 	    print "^[ LanguageIsVerb:  ";
 	    print "Buffer recibido: |";
 		ImprimeTodoElBuffer(buf);
 	    print "|, pos=", pos, "^  ";
-    } 
+    }
 #endif;
 
-    if (PreguntaCualExactamente) ! caso de desambiguación
+    if (PreguntaCualExactamente) ! caso de desambiguaciÃ³n
     	EspanolAInformes(buf, pars); ! revisar la existencia de sufijos pronominales la/le/lo/me/te/se
-    
+
     word = tokenDict (pars,pos); !dictionary value of token 1,2,3...
-    at = tokenPos (pars,pos); ! position in buffer of token 1,2,3... 
+    at = tokenPos (pars,pos); ! position in buffer of token 1,2,3...
     len = tokenLen (pars,pos);! length in chars of token 1,2,3...
 
-    ! Si la palabra se reconoce, devolverla sin más
+    ! Si la palabra se reconoce, devolverla sin mÃ¡s
     if (word~=0 && word->#dict_par1 & 1 ~= 0){
 #ifdef DEBUG;
 	    if (parser_trace>=7) print " la palabra ~", (address)
-		    word, "~ está en el diccionario.^";
+		    word, "~ estÃ¡ en el diccionario.^";
 #endif;
 	    return  (word);
     }
 
-   
+
     ! Si no, probar a ver si se reconoce sin la 'r' final
     word = QuitandoRFinal(buf + at,len);
     if (word~=0){
@@ -1207,7 +1223,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
             }
 	    }
 #endif;
-    
+
     return word;
 ];
 
@@ -1217,86 +1233,86 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 ! pero la forma de preguntarlo depende del verbo. Por ej.:
 !
 ! > coge
-! ¿Qué quieres coger?
+! Â¿QuÃ© quieres coger?
 !
 ! > mete llave
-! ¿Dónde quieres meter la llave?
+! Â¿DÃ³nde quieres meter la llave?
 !
 ! > orco, saca la botella
-! ¿De dónde tiene que sacar el orco la botella?
+! Â¿De dÃ³nde tiene que sacar el orco la botella?
 !
 ! Cuando el parser tiene que imprimir una respuesta de estas,
-! simplemente llama a MLIdioma con el número de mensaje Misc, 48 o
-! 49. En esta versión de la librería (6/7) es responsabilidad de
+! simplemente llama a MLIdioma con el nÃºmero de mensaje Misc, 48 o
+! 49. En esta versiÃ³n de la librerÃ­a (6/7) es responsabilidad de
 ! LanguageLM generar el mensaje completo.
 !
 ! En nuestro caso hemos implementado estos mensajes de forma que
-! llaman a IniciarPregunta para que escriba una partícula interrogativa
+! llaman a IniciarPregunta para que escriba una partÃ­cula interrogativa
 ! como "Donde" "De donde", etc. Si no escribe nada, MLIdioma pone
-! "Qué" o "A quién" según el tipo de error, a continuación se escribe
-! "quieres" o "tiene que" según quién sea el actor. Se llama a
-! LanguageVerb para que escriba el verbo, y finalmente se añade el
-! name del objeto directo si lo había, para terminar la pregunta
-! cerrando la interrogación.
+! "QuÃ©" o "A quiÃ©n" segÃºn el tipo de error, a continuaciÃ³n se escribe
+! "quieres" o "tiene que" segÃºn quiÃ©n sea el actor. Se llama a
+! LanguageVerb para que escriba el verbo, y finalmente se aÃ±ade el
+! name del objeto directo si lo habÃ­a, para terminar la pregunta
+! cerrando la interrogaciÃ³n.
 !
-! IniciarPregunta, lo que hace es: 
+! IniciarPregunta, lo que hace es:
 !
-! 1) busca preposiciones en el patrón que ha encajado, si las
-! encuentra, la pregunta debe comenzar por alguna partícula
-! interrogativa. Por ejemplo, si la línea de gramática hallada era
-! "saca" noun "de" noun, se hallará la preposición "de" que nos indica
-! que la pregunta ha de comenzar con "¿De dónde ...".
+! 1) busca preposiciones en el patrÃ³n que ha encajado, si las
+! encuentra, la pregunta debe comenzar por alguna partÃ­cula
+! interrogativa. Por ejemplo, si la lÃ­nea de gramÃ¡tica hallada era
+! "saca" noun "de" noun, se hallarÃ¡ la preposiciÃ³n "de" que nos indica
+! que la pregunta ha de comenzar con "Â¿De dÃ³nde ...".
 !
-! 2) Llama a la función "IdiomaPreguntarPrep" que recibe como
-! parámetros la preposición y la acción en curso, para que imprima la
-! partícula interrogativa adecuada. Esta función tan sólo debe
-! escribir esa partícula.
+! 2) Llama a la funciÃ³n "IdiomaPreguntarPrep" que recibe como
+! parÃ¡metros la preposiciÃ³n y la acciÃ³n en curso, para que imprima la
+! partÃ­cula interrogativa adecuada. Esta funciÃ³n tan sÃ³lo debe
+! escribir esa partÃ­cula.
 !
 ! IdiomaPreguntarPrep llama a su vez a PreguntarPreposicion por si el
-! programador añade verbos raros con preposiciones raras que no son
+! programador aÃ±ade verbos raros con preposiciones raras que no son
 ! correctamente manejados por esta rutina. Si PreguntarPreposicion
-! existe y retorna distinto de cero, IdiomaPreguntarPrep asumirá
-! que la partícula interrogativa ya ha sido escrita por
-! PreguntarPreposicion y no hará nada más.
+! existe y retorna distinto de cero, IdiomaPreguntarPrep asumirÃ¡
+! que la partÃ­cula interrogativa ya ha sido escrita por
+! PreguntarPreposicion y no harÃ¡ nada mÃ¡s.
 !
 [ IdiomaPreguntarPrep prepos action;
 
-    !if (PreguntarPreposicion(prepos, action)) return; !infsp10 : se quitó esta llamada, quizas nunca se utilice
+    !if (PreguntarPreposicion(prepos, action)) return; !infsp10 : se quitÃ³ esta llamada, quizas nunca se utilice
 
     !print "^IPPrep: action: ", (DebugAction)action, "  Prepos: ",(address)prepos,"^"; ! infsp debug
 
     switch (prepos){
-     'de':  print "De dónde";
-     'en', 'dentro', 'encima':  print "Dónde";
-     'bajo','debajo':   print "Debajo de qué";
-     'sobre', 'acerca': print "Sobre qué";
-     'contra':  print "Contra qué";
-     'hacia':   print "Hacia dónde";
-     'con':if (action==##Tell or ##Attack)  print "Con quién";
-              else print "Con qué";
-     'por':if (action==##Ask)   print "Por qué";
-              else print "Por dónde";
-     'una', 'un' :  print "A quién";
+     'de':  print "De dÃ³nde";
+     'en', 'dentro', 'encima':  print "DÃ³nde";
+     'bajo','debajo':   print "Debajo de quÃ©";
+     'sobre', 'acerca': print "Sobre quÃ©";
+     'contra':  print "Contra quÃ©";
+     'hacia':   print "Hacia dÃ³nde";
+     'con':if (action==##Tell or ##Attack)  print "Con quiÃ©n";
+              else print "Con quÃ©";
+     'por':if (action==##Ask)   print "Por quÃ©";
+              else print "Por dÃ³nde";
+     'una', 'un' :  print "A quiÃ©n";
      'a//': switch(action){
-           ##Go:    print "Hacia dónde";
-           ##Climb: print "Dónde";
-           ##ThrowAt, ##Give, ##Show, ##Answer, ##Tell, ##Ask:  print "A quién";
-           ##Search:    print "A través de qué";
-           ##Tie:   print "A qué"; 
-           ##Enter: print "A dónde";
-           default: if (infsp_pregunta_criatura) print "A quién"; else print "A qué";
+           ##Go:    print "Hacia dÃ³nde";
+           ##Climb: print "DÃ³nde";
+           ##ThrowAt, ##Give, ##Show, ##Answer, ##Tell, ##Ask:  print "A quiÃ©n";
+           ##Search:    print "A travÃ©s de quÃ©";
+           ##Tie:   print "A quÃ©";
+           ##Enter: print "A dÃ³nde";
+           default: if (infsp_pregunta_criatura) print "A quiÃ©n"; else print "A quÃ©";
        };
     }
 ];
 
-! A partir del patrón que ha construido el parser, se determina cuál
-! es la primera preposición usada detrás del verbo.
-! Esto será usado por la función IniciarPregunta y por LanguageIsVerb
+! A partir del patrÃ³n que ha construido el parser, se determina cuÃ¡l
+! es la primera preposiciÃ³n usada detrÃ¡s del verbo.
+! Esto serÃ¡ usado por la funciÃ³n IniciarPregunta y por LanguageIsVerb
 ! [INFSP] Recoding para un mejor comportamiento en caso de lineas de gramaticas complejas
 ! Ej: 'pon' noun 'en/sobre' noun . Antes usando 'sobre' (segundo token) no andaba.
 ! (devolvia NULL)
 
-[ AveriguarPreposicion 
+[ AveriguarPreposicion
     i k p ;
 
 !		pattern: array que contiene las palabras reconocidas
@@ -1332,10 +1348,10 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
     i k p found;
     p=NULL;
     for (k=pcount:k>=1:k=k-1) ! infsp tunnig, para evitar el menos menos que quiebra la sintaxis de Include
-    { 
+    {
 !     print "^APP: k:",k; ! infsp debug
      i=pattern-->k;
-!    print "^ i:",i; ! infsp debug 
+!    print "^ i:",i; ! infsp debug
    if (pattern-->k == PATTERN_NULL) continue;
 !    i=pattern-->k;
         if (i>=REPARSE_CODE){
@@ -1347,17 +1363,17 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 !    print "APP: Primera prep: ",(address) p; ! infsp debug
 !    print " / found :",found; ! infsp debug
 !    print " / pcount :",pcount,"^"; ! infsp debug
-    
+
     if (found==(pcount -1)) return NULL;
     else return p;
 ];
 
-! Averigua si es necesaria una partícula interrogativa. Llama a
+! Averigua si es necesaria una partÃ­cula interrogativa. Llama a
 ! IdiomaPreguntarPrep para que la imprima.
 !
-! Retorna 1 si ha sido impresa la partícula interrogativa, y 0 en caso
-! contrario, (y entonces la función que la llamó "LanguageLM", sabe
-! que es necesario escribir "Qué" o "A quién" ya que en este caso lo
+! Retorna 1 si ha sido impresa la partÃ­cula interrogativa, y 0 en caso
+! contrario, (y entonces la funciÃ³n que la llamÃ³ "LanguageLM", sabe
+! que es necesario escribir "QuÃ©" o "A quiÃ©n" ya que en este caso lo
 ! que faltaba era el objeto directo en lugar del complemento.
 !
 [ IniciarPregunta
@@ -1366,12 +1382,12 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
     p = AveriguarPreposicion();
     !print "^ p: ",p, " ";
     if ( p ~= NULL ) {
-    print "¿";
+    print "Â¿";
       IdiomaPreguntarPrep(p, action_to_be);
       return 1;
     }
     return 0;
-    
+
 ];
 
 ! [INFSP fix] Variante de IniciarPregunta que registra si el hueco que falta
@@ -1394,7 +1410,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
     return NULL;
 ];
 
-[ PrintCommandSpanish from i k prep j sp;
+[ PrintCommandSpanish from i k spacing_flag prep j;
 
   ! Print verb, if apply:
     if (from == 0) {
@@ -1404,7 +1420,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
                 print (address) i;
                 print "r";
             }
-        from++; sp = 1;
+        from++; spacing_flag = 1;
     }
 
   ! Print 'command so far'. La preposicion NO se imprime como palabra suelta:
@@ -1418,8 +1434,8 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
   for (k=from : k<pcount : k++) {
     i = pattern-->k;
     if (i == PATTERN_NULL) continue;
-    if (i == 0) { if (sp) print " "; sp = 1; PARSER_CLARIF_INTERNAL_RM('F'); continue; } ! viejo THOSET__TX
-    if (i == 1) { if (sp) print " "; sp = 1; PARSER_CLARIF_INTERNAL_RM('G'); continue; } ! viejo THAT__TX
+    if (i == 0) { if (spacing_flag) print " "; spacing_flag = 1; PARSER_CLARIF_INTERNAL_RM('F'); continue; } ! viejo THOSET__TX
+    if (i == 1) { if (spacing_flag) print " "; spacing_flag = 1; PARSER_CLARIF_INTERNAL_RM('G'); continue; } ! viejo THAT__TX
     if (i >= REPARSE_CODE) {
         ! >= REPARSE_CODE = preposicion O palabra literal de la gramatica.
         ! Se pliega (se salta) si gobierna al objeto siguiente, o si es la
@@ -1429,14 +1445,14 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
         ! como hace el parser ingles.
         for (j = k+1 : (j < pcount) && (pattern-->j == PATTERN_NULL) : j++) ;
         if ((j < pcount) && (pattern-->j >= REPARSE_CODE)) {
-            if (sp) print " "; sp = 1;
+            if (spacing_flag) print " "; spacing_flag = 1;
             print (address) VM_NumberToDictionaryAddress(i - REPARSE_CODE);
         }
         continue;
     }
 
     if (i ofclass K3_direction && LanguageVerbLikesAdverb(verb_word)) {
-        if (sp) print " "; sp = 1;
+        if (spacing_flag) print " "; spacing_flag = 1;
         print (LanguageDirection) i; ! the direction name as adverb
         continue;
     }
@@ -1444,13 +1460,13 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
     ! ("acuchillarte", no "acuchillar te"). El jugador solo entra al pattern
     ! por la separacion del sufijo -te/-me, que siempre lo deja como el objeto
     ! inmediatamente posterior al verbo, asi que nunca hace falta el espacio.
-    if (i == player) { print "te"; sp = 1; continue; }
+    if (i == player) { print "te"; spacing_flag = 1; continue; }
 
     prep = PrepAntesDeToken(k);
     ! [INFSP fix] El espacio va ANTES de cada elemento salvo el primero que se imprime:
     ! con from > 0 (eco del comando inferido) no hay verbo, y '(a Marta)' no lleva espacio
     ! tras el parentesis.
-    if (sp) print " "; sp = 1;
+    if (spacing_flag) print " "; spacing_flag = 1;
     if (prep == 'a//')     print (al) i;
     else if (prep == 'de') print (del) i;
     else if (prep ~= NULL) print (address) prep, " ", (the) i;
@@ -1466,21 +1482,21 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
 #ifdef DEBUG;
   [ ActivarAcentosSub;
     quitacentos = 0;
-    "Los acentos no serán eliminados del comando recibido.";
+    "Los acentos no serÃ¡n eliminados del comando recibido.";
   ];
 
   [ DesactivarAcentosSub;
     quitacentos = 1;
-    "Los acentos serán eliminados del comando recibido, pero sólo en
-      las palabras que de otro modo no serían comprendidas.";
+    "Los acentos serÃ¡n eliminados del comando recibido, pero sÃ³lo en
+      las palabras que de otro modo no serÃ­an comprendidas.";
   ];
 #endif; ! DEBUG
 
-! Elección del dialecto (afecta a la interpretación del
-! verbo COGER únicamente)
+! ElecciÃ³n del dialecto (afecta a la interpretaciÃ³n del
+! verbo COGER Ãºnicamente)
 
 [ DialectoSub;
-  print "Actualmente estás jugando en el dialecto ";
+  print "Actualmente estÃ¡s jugando en el dialecto ";
   if (dialecto_sudamericano)
     print "sudamericano";
   else
@@ -1494,7 +1510,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
   dialecto_sudamericano = 2; ! git
   "Elegido dialecto SUDAMERICANO.";
     new_line;
-];    
+];
 
 [ DialectoCastSub;
   dialecto_sudamericano = 0;
@@ -1508,7 +1524,7 @@ Constant LanguageVersion = "  - Librería I6 Española 1010.29, basada en InformAT
     while (parent(x) ~= 0) x = parent(x);
 !    print "   Moviendo a ",(the) x,"^";!infsp debug
     PlayerTo(x);
-];  
+];
 
 
 #endif;  ! DEBUG
@@ -1551,7 +1567,7 @@ Array esp_captured_text -> (CAPTURE_BUFFER_LEN + 3);
 Array esp_captured_text --> (CAPTURE_BUFFER_LEN + 1);
 Global esp_text_capture_old_stream = 0;
 Global esp_text_capture_new_stream = 0;
-[ ESP_StartCapture i;   
+[ ESP_StartCapture i;
 	if (esp_capture_active ==1)
 		return;
 	esp_capture_active = 1;

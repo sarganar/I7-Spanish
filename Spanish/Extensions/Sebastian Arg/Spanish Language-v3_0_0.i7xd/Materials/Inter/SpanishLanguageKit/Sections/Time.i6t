@@ -1,4 +1,4 @@
-Time Template.
+Time.
 
 Language specific replacements for some WorldModelKit/Time functions
 
@@ -27,9 +27,9 @@ For instance, "six minutes past two".
         20: say_minutes = "veinte";
         25: say_minutes = "veinticinco";
         30: say_minutes = "media";
-		default: 
+		default:
             if (quad == 2){
-              if (m == 21) print "veintiún"; else print (number) m; ! infsp fix: apocope ante "minuto(s)"
+              if (m == 21) print "veintiÃºn"; else print (number) m; ! infsp fix: apocope ante "minuto(s)"
 		      if (m%5 ~= 0) {
 					if (m == 1) print " minuto"; else print " minutos"; ! infsp hack
 		      }
@@ -38,7 +38,7 @@ For instance, "six minutes past two".
             }
             if (quad == 1){
               if(h==1) print "una y "; else print (number) h," horas ";
-              if (m == 21) print "veintiún"; else print (number) m; ! infsp fix: apocope ante "minuto(s)"
+              if (m == 21) print "veintiÃºn"; else print (number) m; ! infsp fix: apocope ante "minuto(s)"
 		      if (m%5 ~= 0) {
 					if (m == 1) print " minuto"; else print " minutos"; ! infsp hack
 		      }
@@ -46,4 +46,4 @@ For instance, "six minutes past two".
         	return;
 	}
 	if(h==1) print "una"; else print (number) h; print " ",(string) dir, " ",(string) say_minutes;!infsp hack
-]; 
+];

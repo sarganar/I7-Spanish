@@ -2,7 +2,7 @@
     "is": {
         "type": "kit",
         "title": "SpanishLanguageKit",
-        "version": "10.1.2"
+        "version": "10.2.0"
     },
     "needs": [ {
         "need": {
@@ -10,5 +10,8 @@
             "title": "Spanish Language",
             "author": "Sebastian Arg"
         }
-    } ]
+    } ],
+    "kit-details": {
+        "configuration-values": [ "CAPTURE_BUFFER_LEN" ]
+    }
 }
